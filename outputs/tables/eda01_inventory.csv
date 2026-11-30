@@ -1,0 +1,254 @@
+file,label,code,ext,file_kb,md5,path
+Y1.jpg,yes,1,.jpg,4.994140625,18d36ecd2cf4be85163df3a621f9815d,data/brain_tumor_dataset/yes/Y1.jpg
+Y10.jpg,yes,1,.jpg,8.3310546875,117a60e5b08dda0be2a7b1a3cba94e98,data/brain_tumor_dataset/yes/Y10.jpg
+Y100.JPG,yes,1,.jpg,20.294921875,383ae0609cd4523631a61057371bc97f,data/brain_tumor_dataset/yes/Y100.JPG
+Y101.jpg,yes,1,.jpg,53.74609375,25ad9e6b265e5111a3ab7f1b7524a465,data/brain_tumor_dataset/yes/Y101.jpg
+Y102.jpg,yes,1,.jpg,45.32421875,bfed2c27192023e29e2943d9ab8e9309,data/brain_tumor_dataset/yes/Y102.jpg
+Y103.jpg,yes,1,.jpg,128.169921875,b6009759bfaab2f9e632f60c1045ac06,data/brain_tumor_dataset/yes/Y103.jpg
+Y104.jpg,yes,1,.jpg,95.9482421875,864257c82227f69e800c5771bb238ec4,data/brain_tumor_dataset/yes/Y104.jpg
+Y105.jpg,yes,1,.jpg,7.0283203125,a648daf03976ba570b772d1ab9c685ec,data/brain_tumor_dataset/yes/Y105.jpg
+Y106.jpg,yes,1,.jpg,6.0107421875,df76fe31ae08118a1692b958760133f1,data/brain_tumor_dataset/yes/Y106.jpg
+Y107.jpg,yes,1,.jpg,85.1611328125,f5ccd1c93423db4851fc2964177e6307,data/brain_tumor_dataset/yes/Y107.jpg
+Y108.jpg,yes,1,.jpg,111.1748046875,99f2dd1aeb0b250fc673a637934c9acd,data/brain_tumor_dataset/yes/Y108.jpg
+Y109.JPG,yes,1,.jpg,22.6669921875,ecda22b4d98abc804d3fa91475a98b60,data/brain_tumor_dataset/yes/Y109.JPG
+Y11.jpg,yes,1,.jpg,18.802734375,bf975ebaa7405cf8424b07b9ae78c975,data/brain_tumor_dataset/yes/Y11.jpg
+Y111.JPG,yes,1,.jpg,25.201171875,d8291effc4ff4416aa93ef42e3901ed5,data/brain_tumor_dataset/yes/Y111.JPG
+Y112.JPG,yes,1,.jpg,24.330078125,347fbca3f6bb6909c4e96c0071f76362,data/brain_tumor_dataset/yes/Y112.JPG
+Y113.JPG,yes,1,.jpg,19.34375,5418830364121d60a9239573ede5a038,data/brain_tumor_dataset/yes/Y113.JPG
+Y114.JPG,yes,1,.jpg,13.837890625,1469830e895b16728c199ac123f81392,data/brain_tumor_dataset/yes/Y114.JPG
+Y115.JPG,yes,1,.jpg,21.234375,eae0315af98afa65594398e6d76a0a4c,data/brain_tumor_dataset/yes/Y115.JPG
+Y116.JPG,yes,1,.jpg,19.4150390625,a706fe68000e1e703ffc5c2e45baf256,data/brain_tumor_dataset/yes/Y116.JPG
+Y117.JPG,yes,1,.jpg,21.2177734375,0f58cf71974ac27b9ef22c3c197573bf,data/brain_tumor_dataset/yes/Y117.JPG
+Y12.jpg,yes,1,.jpg,28.4755859375,7cfb0d373f54a25f4d019f45bd013cbc,data/brain_tumor_dataset/yes/Y12.jpg
+Y120.JPG,yes,1,.jpg,15.3544921875,871add3e02d6df6d0ba1b594662fc169,data/brain_tumor_dataset/yes/Y120.JPG
+Y13.jpg,yes,1,.jpg,12.3583984375,556af52f1c1f7276aaf3a6341d0fd34c,data/brain_tumor_dataset/yes/Y13.jpg
+Y14.jpg,yes,1,.jpg,29.5576171875,e1cac1c1b6669f9e1212cc883e3b8b18,data/brain_tumor_dataset/yes/Y14.jpg
+Y146.JPG,yes,1,.jpg,24.2578125,c33164245181a12f69dfc76015cd42a3,data/brain_tumor_dataset/yes/Y146.JPG
+Y147.JPG,yes,1,.jpg,27.490234375,6b7e468983d698feac5d895605992388,data/brain_tumor_dataset/yes/Y147.JPG
+Y148.JPG,yes,1,.jpg,24.345703125,3a3d0c29fe59987dfb84b52c21f9b5a8,data/brain_tumor_dataset/yes/Y148.JPG
+Y15.jpg,yes,1,.jpg,16.6455078125,0fe1f9dd49a3275d8332bacdf98c7a2f,data/brain_tumor_dataset/yes/Y15.jpg
+Y153.jpg,yes,1,.jpg,30.328125,baafe5e551ee620672ca8de64012272b,data/brain_tumor_dataset/yes/Y153.jpg
+Y154.jpg,yes,1,.jpg,20.4248046875,e3d1d02141480b39ce2a4c87ef08e663,data/brain_tumor_dataset/yes/Y154.jpg
+Y155.JPG,yes,1,.jpg,25.671875,b6a7000bf1f53b622c0868ddb827084c,data/brain_tumor_dataset/yes/Y155.JPG
+Y156.JPG,yes,1,.jpg,32.3173828125,8bf82a6d0a0895c800b141a0e334a543,data/brain_tumor_dataset/yes/Y156.JPG
+Y157.JPG,yes,1,.jpg,16.767578125,a4b8db50e53dc1aa43ebf74971ad6166,data/brain_tumor_dataset/yes/Y157.JPG
+Y158.JPG,yes,1,.jpg,20.67578125,d6a3d689cae89e415585f3eaca449b11,data/brain_tumor_dataset/yes/Y158.JPG
+Y159.JPG,yes,1,.jpg,22.005859375,85a26151b3bf1f4952fb2a03fd30e0f4,data/brain_tumor_dataset/yes/Y159.JPG
+Y16.JPG,yes,1,.jpg,26.1484375,6007583cb22d5db7dd1fd3fbe515b1b5,data/brain_tumor_dataset/yes/Y16.JPG
+Y160.JPG,yes,1,.jpg,20.9072265625,985ed7c96c8b2bde52b993c557d9587e,data/brain_tumor_dataset/yes/Y160.JPG
+Y161.JPG,yes,1,.jpg,23.5478515625,e0030001248054d8e494879023e182cc,data/brain_tumor_dataset/yes/Y161.JPG
+Y162.jpg,yes,1,.jpg,111.1748046875,99f2dd1aeb0b250fc673a637934c9acd,data/brain_tumor_dataset/yes/Y162.jpg
+Y163.JPG,yes,1,.jpg,20.3115234375,64b5894715a01bc201768c56777831a6,data/brain_tumor_dataset/yes/Y163.JPG
+Y164.JPG,yes,1,.jpg,17.4873046875,04163ff6fe4161763dbb7b7d2767f3e6,data/brain_tumor_dataset/yes/Y164.JPG
+Y165.JPG,yes,1,.jpg,16.826171875,ad13d6578a1768f17046947299f75d0c,data/brain_tumor_dataset/yes/Y165.JPG
+Y166.JPG,yes,1,.jpg,19.8818359375,5ee3d092633f47d667b2751b3c43f5e8,data/brain_tumor_dataset/yes/Y166.JPG
+Y167.JPG,yes,1,.jpg,36.046875,d02cbc21e4cd27a3c4d4eb4a51addf07,data/brain_tumor_dataset/yes/Y167.JPG
+Y168.jpg,yes,1,.jpg,10.3359375,d726be75c2e994f3f89b45df846d7101,data/brain_tumor_dataset/yes/Y168.jpg
+Y169.jpg,yes,1,.jpg,12.3583984375,556af52f1c1f7276aaf3a6341d0fd34c,data/brain_tumor_dataset/yes/Y169.jpg
+Y17.jpg,yes,1,.jpg,29.5576171875,e1cac1c1b6669f9e1212cc883e3b8b18,data/brain_tumor_dataset/yes/Y17.jpg
+Y170.JPG,yes,1,.jpg,25.6044921875,afc9974e9e2324d30a19d843768fce83,data/brain_tumor_dataset/yes/Y170.JPG
+Y18.JPG,yes,1,.jpg,19.6591796875,0ef9cb1378703066c0dbf51138caf76c,data/brain_tumor_dataset/yes/Y18.JPG
+Y180.jpg,yes,1,.jpg,58.919921875,6cb97b561c6bd9a77423ca9f8851785b,data/brain_tumor_dataset/yes/Y180.jpg
+Y181.jpg,yes,1,.jpg,16.6455078125,0fe1f9dd49a3275d8332bacdf98c7a2f,data/brain_tumor_dataset/yes/Y181.jpg
+Y182.JPG,yes,1,.jpg,18.3974609375,b1c0fc572156b7b2f0750d1354f25e42,data/brain_tumor_dataset/yes/Y182.JPG
+Y183.jpg,yes,1,.jpg,31.8173828125,e03445b91caffd311ebfd93cef9efc79,data/brain_tumor_dataset/yes/Y183.jpg
+Y184.JPG,yes,1,.jpg,13.4482421875,0e23e69bdbfe9b1b73d14f39c42af9e4,data/brain_tumor_dataset/yes/Y184.JPG
+Y185.jpg,yes,1,.jpg,20.91796875,7f64c53b6af1b0b579464ee2314f3247,data/brain_tumor_dataset/yes/Y185.jpg
+Y186.jpg,yes,1,.jpg,21.2177734375,9f80a5e3d07bb216c77a10f97baa8ac1,data/brain_tumor_dataset/yes/Y186.jpg
+Y187.jpg,yes,1,.jpg,6.78125,3b3f06213ca998f15a7cfc78b57a9819,data/brain_tumor_dataset/yes/Y187.jpg
+Y188.jpg,yes,1,.jpg,70.0869140625,ab14e5fd7e0a9568c999afb7a5109247,data/brain_tumor_dataset/yes/Y188.jpg
+Y19.JPG,yes,1,.jpg,20.087890625,46aabe0d469689bead6d039e9f1afe30,data/brain_tumor_dataset/yes/Y19.JPG
+Y192.JPG,yes,1,.jpg,26.1787109375,783b9fee5e1b0b3504d5ab9d8346660e,data/brain_tumor_dataset/yes/Y192.JPG
+Y193.JPG,yes,1,.jpg,21.7392578125,8179662c510986691131d5431cc74612,data/brain_tumor_dataset/yes/Y193.JPG
+Y194.jpg,yes,1,.jpg,34.7724609375,8e0803e9c2238350f7e730d5e8993870,data/brain_tumor_dataset/yes/Y194.jpg
+Y195.JPG,yes,1,.jpg,21.6328125,f40ae4d4b64971bdee63151766e41c4c,data/brain_tumor_dataset/yes/Y195.JPG
+Y2.jpg,yes,1,.jpg,12.146484375,700dbf478c18615a2c3486f883c1abe6,data/brain_tumor_dataset/yes/Y2.jpg
+Y20.jpg,yes,1,.jpg,24.03515625,104b1c8e12b3e3c2b605991b3bb22910,data/brain_tumor_dataset/yes/Y20.jpg
+Y21.jpg,yes,1,.jpg,7.630859375,0a928201183bd5ffa227abd3931e3193,data/brain_tumor_dataset/yes/Y21.jpg
+Y22.jpg,yes,1,.jpg,15.087890625,f369fec056f170151bc1ff0ae13c07a3,data/brain_tumor_dataset/yes/Y22.jpg
+Y23.JPG,yes,1,.jpg,17.7509765625,495a2ed0722fdbc7d5e646c7ca8521ab,data/brain_tumor_dataset/yes/Y23.JPG
+Y24.jpg,yes,1,.jpg,297.98828125,70b585e0695beb3834196e3a90c450d8,data/brain_tumor_dataset/yes/Y24.jpg
+Y242.JPG,yes,1,.jpg,20.857421875,c97eb6e53a02a5e4791a5532829323d3,data/brain_tumor_dataset/yes/Y242.JPG
+Y243.JPG,yes,1,.jpg,18.923828125,f20bfa51eba68f419e3968a18bec9580,data/brain_tumor_dataset/yes/Y243.JPG
+Y244.JPG,yes,1,.jpg,21.9580078125,60a7740527343e5ae6f22cd90d1cb777,data/brain_tumor_dataset/yes/Y244.JPG
+Y245.jpg,yes,1,.jpg,5.68359375,823643addc8c310eb831c7ae7bb14cb3,data/brain_tumor_dataset/yes/Y245.jpg
+Y246.JPG,yes,1,.jpg,20.7255859375,9ebda417af0605d05622b4c6ffb0a9d7,data/brain_tumor_dataset/yes/Y246.JPG
+Y247.JPG,yes,1,.jpg,21.193359375,5d8af089013c66d8f24ff999a1bf802c,data/brain_tumor_dataset/yes/Y247.JPG
+Y248.JPG,yes,1,.jpg,26.2509765625,f67a11de5061edbd165e3c1ab291b354,data/brain_tumor_dataset/yes/Y248.JPG
+Y249.JPG,yes,1,.jpg,28.6533203125,1b27498f21c72c90dc8db8b03bc7e0bc,data/brain_tumor_dataset/yes/Y249.JPG
+Y25.jpg,yes,1,.jpg,30.3525390625,99747ea2e06d12a7cfa371c444946712,data/brain_tumor_dataset/yes/Y25.jpg
+Y250.jpg,yes,1,.jpg,6.78125,f44b9e6a2982318a0f1aa999f994eeba,data/brain_tumor_dataset/yes/Y250.jpg
+Y251.JPG,yes,1,.jpg,22.484375,971bf1d73d286cf1d8e024cb4683ed98,data/brain_tumor_dataset/yes/Y251.JPG
+Y252.jpg,yes,1,.jpg,6.7734375,96f68add62c01d1830e8a1929e8d7992,data/brain_tumor_dataset/yes/Y252.jpg
+Y253.JPG,yes,1,.jpg,18.826171875,7c15530106190a03137c6f4b7869c0fe,data/brain_tumor_dataset/yes/Y253.JPG
+Y254.jpg,yes,1,.jpg,4.73046875,6e77a84cc055a47fdedd3ab4db36af6e,data/brain_tumor_dataset/yes/Y254.jpg
+Y255.JPG,yes,1,.jpg,18.3203125,61c8ed81f6c7ef4cb61c4614e7501e25,data/brain_tumor_dataset/yes/Y255.JPG
+Y256.JPG,yes,1,.jpg,20.751953125,0466945843cb4e88789603e90c5935d2,data/brain_tumor_dataset/yes/Y256.JPG
+Y257.jpg,yes,1,.jpg,64.7890625,9f08a2ba9608fa84549e4db394b833ad,data/brain_tumor_dataset/yes/Y257.jpg
+Y258.JPG,yes,1,.jpg,23.080078125,4bb0222e299152425b16c48829cf4002,data/brain_tumor_dataset/yes/Y258.JPG
+Y259.JPG,yes,1,.jpg,17.87109375,9e53abef620f6c430186d8a4688b34bb,data/brain_tumor_dataset/yes/Y259.JPG
+Y26.jpg,yes,1,.jpg,32.37890625,5067812330fdb9bb1fbfc59ff92cacb3,data/brain_tumor_dataset/yes/Y26.jpg
+Y27.jpg,yes,1,.jpg,37.072265625,0f655815a73dca5eca3b676d1d44597e,data/brain_tumor_dataset/yes/Y27.jpg
+Y28.jpg,yes,1,.jpg,39.1103515625,1c348ddd4dde2176b8409aba8c548521,data/brain_tumor_dataset/yes/Y28.jpg
+Y29.jpg,yes,1,.jpg,25.3271484375,4721c6d6c69063ca2fd68cacd04906d0,data/brain_tumor_dataset/yes/Y29.jpg
+Y3.jpg,yes,1,.jpg,45.6015625,7fe054a65e3b94c3b747086d39528aef,data/brain_tumor_dataset/yes/Y3.jpg
+Y30.jpg,yes,1,.jpg,15.501953125,86e7f09465d0cd34113c9ff32e6096e1,data/brain_tumor_dataset/yes/Y30.jpg
+Y31.jpg,yes,1,.jpg,10.1845703125,51ba79beb99c6e5b11144f4495bcd5c8,data/brain_tumor_dataset/yes/Y31.jpg
+Y32.jpg,yes,1,.jpg,29.087890625,6c2c5a5a8c16524ba919189f5e8119a9,data/brain_tumor_dataset/yes/Y32.jpg
+Y33.jpg,yes,1,.jpg,85.1611328125,f5ccd1c93423db4851fc2964177e6307,data/brain_tumor_dataset/yes/Y33.jpg
+Y34.jpg,yes,1,.jpg,16.6455078125,0fe1f9dd49a3275d8332bacdf98c7a2f,data/brain_tumor_dataset/yes/Y34.jpg
+Y35.jpg,yes,1,.jpg,40.0419921875,56587d8a12311f4bf93d530b8feaf934,data/brain_tumor_dataset/yes/Y35.jpg
+Y36.JPG,yes,1,.jpg,15.7001953125,0732da35427614f0ccc47135ac151cfa,data/brain_tumor_dataset/yes/Y36.JPG
+Y37.jpg,yes,1,.jpg,8.3310546875,117a60e5b08dda0be2a7b1a3cba94e98,data/brain_tumor_dataset/yes/Y37.jpg
+Y38.jpg,yes,1,.jpg,15.501953125,86e7f09465d0cd34113c9ff32e6096e1,data/brain_tumor_dataset/yes/Y38.jpg
+Y39.jpg,yes,1,.jpg,12.794921875,cd1e0896bd10eb78504a9bc36b4d6c3e,data/brain_tumor_dataset/yes/Y39.jpg
+Y4.jpg,yes,1,.jpg,6.2763671875,096472a2f01648f1d554c2381b7b5348,data/brain_tumor_dataset/yes/Y4.jpg
+Y40.JPG,yes,1,.jpg,22.99609375,6a071fcf9ad08f456404a011b29fad2d,data/brain_tumor_dataset/yes/Y40.JPG
+Y41.jpg,yes,1,.jpg,227.6767578125,17f555167c8df2316e27379f8f5e0d39,data/brain_tumor_dataset/yes/Y41.jpg
+Y42.jpg,yes,1,.jpg,11.7646484375,71c92dbb534b553ee983686fc376ec7c,data/brain_tumor_dataset/yes/Y42.jpg
+Y44.JPG,yes,1,.jpg,23.0439453125,d10c76a44680d62d1db104d76aac12f9,data/brain_tumor_dataset/yes/Y44.JPG
+Y45.JPG,yes,1,.jpg,21.3984375,bb05a59da1b50c9a871e535fd6d43d39,data/brain_tumor_dataset/yes/Y45.JPG
+Y46.jpg,yes,1,.jpg,55.419921875,8d5cfbab53e66e7167efa6f89059e200,data/brain_tumor_dataset/yes/Y46.jpg
+Y47.JPG,yes,1,.jpg,26.44140625,7530dbee3f4dc2c9f980005df18a3355,data/brain_tumor_dataset/yes/Y47.JPG
+Y49.JPG,yes,1,.jpg,20.30859375,0168e6af6b37392d1bcedc566835fdcc,data/brain_tumor_dataset/yes/Y49.JPG
+Y50.JPG,yes,1,.jpg,21.2509765625,522c892249e7f51a9fd1e98f30e40bf7,data/brain_tumor_dataset/yes/Y50.JPG
+Y51.jpg,yes,1,.jpg,96.599609375,078b909aa5cfd8636e2a05eb3d886f7c,data/brain_tumor_dataset/yes/Y51.jpg
+Y52.jpg,yes,1,.jpg,59.8046875,b3f31aec05677ab1d6c7b082fbb33802,data/brain_tumor_dataset/yes/Y52.jpg
+Y53.jpg,yes,1,.jpg,4.8935546875,2807e8a4dbc2f87704b5b8f170192cdd,data/brain_tumor_dataset/yes/Y53.jpg
+Y54.jpg,yes,1,.jpg,15.501953125,86e7f09465d0cd34113c9ff32e6096e1,data/brain_tumor_dataset/yes/Y54.jpg
+Y55.jpg,yes,1,.jpg,42.0771484375,642572e9a49658ddab5011ec1f3bf78e,data/brain_tumor_dataset/yes/Y55.jpg
+Y56.jpg,yes,1,.jpg,7.4541015625,f2cceff5ec43f0b282fecf6e0876fb99,data/brain_tumor_dataset/yes/Y56.jpg
+Y58.JPG,yes,1,.jpg,20.7392578125,c1f30a804c443195eb9ca5c1c5a3f891,data/brain_tumor_dataset/yes/Y58.JPG
+Y59.JPG,yes,1,.jpg,17.470703125,4d4f613ac780cd40300bd980b5c35feb,data/brain_tumor_dataset/yes/Y59.JPG
+Y6.jpg,yes,1,.jpg,84.5498046875,18823a8bcf9f0733e678f2ba7f26ef7e,data/brain_tumor_dataset/yes/Y6.jpg
+Y60.jpg,yes,1,.jpg,7.2265625,9886fe6b1665acb878dec0f7eb4f7a36,data/brain_tumor_dataset/yes/Y60.jpg
+Y61.jpg,yes,1,.jpg,64.046875,d40255a6e12627515b90bc0b7d453660,data/brain_tumor_dataset/yes/Y61.jpg
+Y62.jpg,yes,1,.jpg,10.1845703125,51ba79beb99c6e5b11144f4495bcd5c8,data/brain_tumor_dataset/yes/Y62.jpg
+Y65.JPG,yes,1,.jpg,15.7099609375,80b879fe80e664103d3c2f8edfcd2fce,data/brain_tumor_dataset/yes/Y65.JPG
+Y66.JPG,yes,1,.jpg,18.6884765625,5599421828d1b1d3d7220d5194a6d5f5,data/brain_tumor_dataset/yes/Y66.JPG
+Y67.JPG,yes,1,.jpg,19.748046875,caca488a6ed0f2165f82754869906d74,data/brain_tumor_dataset/yes/Y67.JPG
+Y69.jpg,yes,1,.jpg,30.3525390625,99747ea2e06d12a7cfa371c444946712,data/brain_tumor_dataset/yes/Y69.jpg
+Y7.jpg,yes,1,.jpg,26.306640625,8b79675d7d4b9a632288b5b54bede23e,data/brain_tumor_dataset/yes/Y7.jpg
+Y70.jpg,yes,1,.jpg,15.501953125,86e7f09465d0cd34113c9ff32e6096e1,data/brain_tumor_dataset/yes/Y70.jpg
+Y71.JPG,yes,1,.jpg,23.8837890625,f5116fd76e8d0cd4a8905a8ceac188ca,data/brain_tumor_dataset/yes/Y71.JPG
+Y73.jpg,yes,1,.jpg,55.220703125,782c88954b08c6a75ac31e659147fcb7,data/brain_tumor_dataset/yes/Y73.jpg
+Y74.jpg,yes,1,.jpg,42.0771484375,642572e9a49658ddab5011ec1f3bf78e,data/brain_tumor_dataset/yes/Y74.jpg
+Y75.JPG,yes,1,.jpg,22.685546875,e1d0cecd5b924e6ac3b7b512c0670b47,data/brain_tumor_dataset/yes/Y75.JPG
+Y76.jpg,yes,1,.jpg,18.7275390625,47a5be9c3886cdb11978b1d1ab618699,data/brain_tumor_dataset/yes/Y76.jpg
+Y77.jpg,yes,1,.jpg,12.6240234375,580e803ae3186af6a45959a87482a2f9,data/brain_tumor_dataset/yes/Y77.jpg
+Y78.jpg,yes,1,.jpg,7.5830078125,bd56eb287c6b68c64af4d8a6738706da,data/brain_tumor_dataset/yes/Y78.jpg
+Y79.jpg,yes,1,.jpg,20.4248046875,e3d1d02141480b39ce2a4c87ef08e663,data/brain_tumor_dataset/yes/Y79.jpg
+Y8.jpg,yes,1,.jpg,39.970703125,a41293ba5b0810a1fece4ef5019bb83a,data/brain_tumor_dataset/yes/Y8.jpg
+Y81.jpg,yes,1,.jpg,6.4404296875,45c22b2e03fe657571eb5c24256ed183,data/brain_tumor_dataset/yes/Y81.jpg
+Y82.jpg,yes,1,.jpg,4.9033203125,f44781b232c986733d2295d8b2200041,data/brain_tumor_dataset/yes/Y82.jpg
+Y85.JPG,yes,1,.jpg,19.4541015625,5a7abe8a3c41c7f64c0e8bda6b871a52,data/brain_tumor_dataset/yes/Y85.JPG
+Y86.JPG,yes,1,.jpg,21.01953125,3d5b5b0e28815cf80426a0786c86b1e6,data/brain_tumor_dataset/yes/Y86.JPG
+Y89.JPG,yes,1,.jpg,18.056640625,10a31ad485de1134f1c90e1fb1826199,data/brain_tumor_dataset/yes/Y89.JPG
+Y9.jpg,yes,1,.jpg,48.23046875,43890ef7cd9b5b863f98afabff4a1a9e,data/brain_tumor_dataset/yes/Y9.jpg
+Y90.jpg,yes,1,.jpg,89.0576171875,5fbc07a6ba7e236668aa02ec6fac9ca2,data/brain_tumor_dataset/yes/Y90.jpg
+Y91.jpg,yes,1,.jpg,166.56640625,656bd663560597e33a551d77d6cf4377,data/brain_tumor_dataset/yes/Y91.jpg
+Y92.jpg,yes,1,.jpg,5.0693359375,b41f8c071fb00428181d9a986c6d9db1,data/brain_tumor_dataset/yes/Y92.jpg
+Y92.png,yes,1,.png,34.8017578125,fc102dd20dbc71bd687bd63a6b9b984b,data/brain_tumor_dataset/yes/Y92.png
+Y95.jpg,yes,1,.jpg,5.3408203125,ba7f97e05471ef9bb828f18f59c5bd6e,data/brain_tumor_dataset/yes/Y95.jpg
+Y96.jpg,yes,1,.jpg,79.9912109375,4b2940c8ed01ca91c74c9a8296e42694,data/brain_tumor_dataset/yes/Y96.jpg
+Y97.JPG,yes,1,.jpg,20.9404296875,f0744ec0dbe7ccdffde2aad1c5cb6a91,data/brain_tumor_dataset/yes/Y97.JPG
+Y98.JPG,yes,1,.jpg,19.3701171875,8afadc1d89253e3949b201332db98f19,data/brain_tumor_dataset/yes/Y98.JPG
+Y99.JPG,yes,1,.jpg,24.4921875,f00a598abb0eaa74ee9f65e3528dca6b,data/brain_tumor_dataset/yes/Y99.JPG
+1 no.jpeg,no,0,.jpeg,53.2431640625,e99db0ba8b8a671697f74245bf5f5ac8,data/brain_tumor_dataset/no/1 no.jpeg
+10 no.jpg,no,0,.jpg,3.7578125,2425479e1c8ff8a4f2f852c5e6957dad,data/brain_tumor_dataset/no/10 no.jpg
+11 no.jpg,no,0,.jpg,3.3935546875,fb632d14395245e372840ef374e73675,data/brain_tumor_dataset/no/11 no.jpg
+12 no.jpg,no,0,.jpg,4.044921875,28286f8d8f93a1d5f714e322f3a323dc,data/brain_tumor_dataset/no/12 no.jpg
+13 no.jpg,no,0,.jpg,4.462890625,446d5cbb0ba75a79b0bb82b6e0603b41,data/brain_tumor_dataset/no/13 no.jpg
+14 no.jpg,no,0,.jpg,5.8974609375,91f321310af001724a313ec73737975b,data/brain_tumor_dataset/no/14 no.jpg
+15 no.jpg,no,0,.jpg,6.76171875,5e94a3b2581303e333782dbeeb438efc,data/brain_tumor_dataset/no/15 no.jpg
+17 no.jpg,no,0,.jpg,5.2734375,f2d752015a3e051d3c185d49efab64b5,data/brain_tumor_dataset/no/17 no.jpg
+18 no.jpg,no,0,.jpg,5.73046875,128812089cedb7820eb2d30e55eb8cae,data/brain_tumor_dataset/no/18 no.jpg
+19 no.jpg,no,0,.jpg,5.7060546875,20ddb5922912911bb2473e5293f2effb,data/brain_tumor_dataset/no/19 no.jpg
+2 no.jpeg,no,0,.jpeg,77.810546875,4864b5fdf97f12e2e4398f3bdd5251ab,data/brain_tumor_dataset/no/2 no.jpeg
+20 no.jpg,no,0,.jpg,7.6318359375,ec887f1ad32b6649df2016290539c832,data/brain_tumor_dataset/no/20 no.jpg
+21 no.jpg,no,0,.jpg,5.6796875,fea4ff3f73564d290ea475de889210d7,data/brain_tumor_dataset/no/21 no.jpg
+22 no.jpg,no,0,.jpg,6.9951171875,438d0d47c8fbd9951a13685661b1cf0b,data/brain_tumor_dataset/no/22 no.jpg
+23 no.jpg,no,0,.jpg,8.6904296875,37dfdeb5735ee853bd551e6e97fef1f0,data/brain_tumor_dataset/no/23 no.jpg
+24 no.jpg,no,0,.jpg,5.744140625,c8b9e90a6a2ed05a0600ed432c436cfe,data/brain_tumor_dataset/no/24 no.jpg
+25 no.jpg,no,0,.jpg,7.697265625,d1cdc1f9f67ceb6e236c2abba649295c,data/brain_tumor_dataset/no/25 no.jpg
+26 no.jpg,no,0,.jpg,7.1416015625,13ac91f6ec6b81a6b3aed82495a2db8d,data/brain_tumor_dataset/no/26 no.jpg
+27 no.jpg,no,0,.jpg,5.2734375,f2d752015a3e051d3c185d49efab64b5,data/brain_tumor_dataset/no/27 no.jpg
+28 no.jpg,no,0,.jpg,5.9697265625,54ca08fdf8994d2f212cf9d47346d419,data/brain_tumor_dataset/no/28 no.jpg
+29 no.jpg,no,0,.jpg,6.2509765625,81eeb70c439da10402e8ccdddbbec886,data/brain_tumor_dataset/no/29 no.jpg
+3 no.jpg,no,0,.jpg,5.7919921875,5b32ba8aac328d3696db77036ce07a16,data/brain_tumor_dataset/no/3 no.jpg
+30 no.jpg,no,0,.jpg,9.1201171875,65156eae12296be47330549eb8593d81,data/brain_tumor_dataset/no/30 no.jpg
+31 no.jpg,no,0,.jpg,6.9521484375,6c5b433153e823ae18884623d93bfeb5,data/brain_tumor_dataset/no/31 no.jpg
+32 no.jpg,no,0,.jpg,5.8212890625,1a84a83c0feb8567aa46363f90913772,data/brain_tumor_dataset/no/32 no.jpg
+33 no.jpg,no,0,.jpg,5.013671875,380fbddaed7b0320ffa00bf26047b467,data/brain_tumor_dataset/no/33 no.jpg
+34 no.jpg,no,0,.jpg,4.283203125,a83cb7f08470fe605a874d75e12aec8a,data/brain_tumor_dataset/no/34 no.jpg
+35 no.jpg,no,0,.jpg,5.8798828125,da2a476aca5e9062374ab9975de99f46,data/brain_tumor_dataset/no/35 no.jpg
+36 no.jpg,no,0,.jpg,4.994140625,0a6b7d0d6665c38f4c94db5980bcf661,data/brain_tumor_dataset/no/36 no.jpg
+37 no.jpg,no,0,.jpg,6.611328125,1383c8a62264194b6158718f2f60baec,data/brain_tumor_dataset/no/37 no.jpg
+38 no.jpg,no,0,.jpg,7.1982421875,58f044151ee2e82c10c956dc18c0b386,data/brain_tumor_dataset/no/38 no.jpg
+39 no.jpg,no,0,.jpg,6.9130859375,e1d736623418431941ba860f9a1efff3,data/brain_tumor_dataset/no/39 no.jpg
+4 no.jpg,no,0,.jpg,6.2490234375,dcef70022c5c6d430c69a8b31336557c,data/brain_tumor_dataset/no/4 no.jpg
+40 no.jpg,no,0,.jpg,5.623046875,7ad8460ca454f9b05aa869952c5f1063,data/brain_tumor_dataset/no/40 no.jpg
+41 no.jpg,no,0,.jpg,5.623046875,7ad8460ca454f9b05aa869952c5f1063,data/brain_tumor_dataset/no/41 no.jpg
+42 no.jpg,no,0,.jpg,4.462890625,446d5cbb0ba75a79b0bb82b6e0603b41,data/brain_tumor_dataset/no/42 no.jpg
+43 no.jpg,no,0,.jpg,5.6591796875,165dfe7fd37875570718eabf1e3e828e,data/brain_tumor_dataset/no/43 no.jpg
+44no.jpg,no,0,.jpg,18.791015625,8e9ba3a5971ee0f6aa7868dd15c5fb7a,data/brain_tumor_dataset/no/44no.jpg
+45 no.jpg,no,0,.jpg,24.1806640625,a5fa193e04bf0085cb4be9983d3292a2,data/brain_tumor_dataset/no/45 no.jpg
+46 no.jpg,no,0,.jpg,58.447265625,d6172ae0a9ae2b58a3c67ad4812be2a1,data/brain_tumor_dataset/no/46 no.jpg
+47 no.jpg,no,0,.jpg,4.3330078125,464636a79cf4d95cf5840cfe614bfed2,data/brain_tumor_dataset/no/47 no.jpg
+48 no.jpeg,no,0,.jpeg,34.0673828125,917e204e0c09628be282cad1b7c53438,data/brain_tumor_dataset/no/48 no.jpeg
+49 no.jpg,no,0,.jpg,5.06640625,9964811e6799f0a80627e6df1c1b77f7,data/brain_tumor_dataset/no/49 no.jpg
+5 no.jpg,no,0,.jpg,6.3701171875,62f2a2935995581ff512bb7d7e226094,data/brain_tumor_dataset/no/5 no.jpg
+50 no.jpg,no,0,.jpg,6.0,2d8972b4811049fee023e31b0b5e6163,data/brain_tumor_dataset/no/50 no.jpg
+6 no.jpg,no,0,.jpg,3.5947265625,6aebc01d66126c7e6307bfdf938e11e8,data/brain_tumor_dataset/no/6 no.jpg
+7 no.jpg,no,0,.jpg,74.5615234375,7a9e39c541dd3d4553fa9112cb1e2453,data/brain_tumor_dataset/no/7 no.jpg
+8 no.jpg,no,0,.jpg,7.1982421875,58f044151ee2e82c10c956dc18c0b386,data/brain_tumor_dataset/no/8 no.jpg
+9 no.jpg,no,0,.jpg,3.7578125,2425479e1c8ff8a4f2f852c5e6957dad,data/brain_tumor_dataset/no/9 no.jpg
+N1.JPG,no,0,.jpg,23.53125,6c520c480d8681e9ee16e89c1614e66b,data/brain_tumor_dataset/no/N1.JPG
+N11.jpg,no,0,.jpg,31.0810546875,365ff1084aeff1257aad4f401035d44a,data/brain_tumor_dataset/no/N11.jpg
+N15.jpg,no,0,.jpg,11.15625,9e45e1332e8649e2d6df6c73947ca42c,data/brain_tumor_dataset/no/N15.jpg
+N16.jpg,no,0,.jpg,6.5517578125,fd432879a153929aa8c5947e2c24a5a4,data/brain_tumor_dataset/no/N16.jpg
+N17.jpg,no,0,.jpg,31.806640625,ce12242b328fd4483f6c77bc3b2c1c31,data/brain_tumor_dataset/no/N17.jpg
+N19.JPG,no,0,.jpg,24.0673828125,367e19ea6b5900ee6507febdeb7b73e7,data/brain_tumor_dataset/no/N19.JPG
+N2.JPG,no,0,.jpg,16.546875,98f913b79f4b3df3c20823b4d04e86f2,data/brain_tumor_dataset/no/N2.JPG
+N20.JPG,no,0,.jpg,16.658203125,17c6323f64cbbeee0e690ea0126ee96a,data/brain_tumor_dataset/no/N20.JPG
+N21.jpg,no,0,.jpg,95.3662109375,d7d9c66e4d2c772d6900dcc443c840f0,data/brain_tumor_dataset/no/N21.jpg
+N22.JPG,no,0,.jpg,19.287109375,24d07fd3190979d760327ad841529b16,data/brain_tumor_dataset/no/N22.JPG
+N26.JPG,no,0,.jpg,17.783203125,52e443cc175c1150e4a4658d1930f76f,data/brain_tumor_dataset/no/N26.JPG
+N3.jpg,no,0,.jpg,14.203125,f11fea5655ad9a8a49edc1584f003cc3,data/brain_tumor_dataset/no/N3.jpg
+N5.jpg,no,0,.jpg,6.2490234375,dcef70022c5c6d430c69a8b31336557c,data/brain_tumor_dataset/no/N5.jpg
+N6.jpg,no,0,.jpg,7.6806640625,5e152586e14861334475578ef8aec2f2,data/brain_tumor_dataset/no/N6.jpg
+No11.jpg,no,0,.jpg,80.3623046875,e42b3eea55b05907ab362e2789dc2afa,data/brain_tumor_dataset/no/No11.jpg
+No12.jpg,no,0,.jpg,38.0009765625,b3d5bb3d43f53f0d576990cdff2de2da,data/brain_tumor_dataset/no/No12.jpg
+No13.jpg,no,0,.jpg,21.630859375,b34daaf9e6b9ef55fa9c92ece961f03b,data/brain_tumor_dataset/no/No13.jpg
+No14.jpg,no,0,.jpg,14.8994140625,644c9a2fa1e66c8bac282fccb4bdf62c,data/brain_tumor_dataset/no/No14.jpg
+No15.jpg,no,0,.jpg,116.01171875,56d8cf7a35c0e1ce58bf9d77817c03d3,data/brain_tumor_dataset/no/No15.jpg
+No16.jpg,no,0,.jpg,7.0693359375,3975de175d0c9d7dd264a6ebd586fcf5,data/brain_tumor_dataset/no/No16.jpg
+No17.jpg,no,0,.jpg,116.01171875,56d8cf7a35c0e1ce58bf9d77817c03d3,data/brain_tumor_dataset/no/No17.jpg
+No18.jpg,no,0,.jpg,156.3779296875,b4e35c8ff7a8c169d3f6010bd0720935,data/brain_tumor_dataset/no/No18.jpg
+No19.jpg,no,0,.jpg,195.5341796875,d017c4e724b25cb69d7f0b560e5f826d,data/brain_tumor_dataset/no/No19.jpg
+No20.jpg,no,0,.jpg,27.6123046875,d14327826969ae3352a573cf9a8fdb14,data/brain_tumor_dataset/no/No20.jpg
+No21.jpg,no,0,.jpg,34.529296875,ae633b98c90ec37bdb4fb4b050dd4185,data/brain_tumor_dataset/no/No21.jpg
+No22.jpg,no,0,.jpg,35.8720703125,282c168998529100f191ad7e1e669a69,data/brain_tumor_dataset/no/No22.jpg
+no 1.jpg,no,0,.jpg,5.06640625,9964811e6799f0a80627e6df1c1b77f7,data/brain_tumor_dataset/no/no 1.jpg
+no 10.jpg,no,0,.jpg,42.255859375,352233bfd8c27f7bdcdc6b7a3dca9bcd,data/brain_tumor_dataset/no/no 10.jpg
+no 100.jpg,no,0,.jpg,4.1572265625,08557c0d3d825880b68c5cde7d50cc99,data/brain_tumor_dataset/no/no 100.jpg
+no 2.jpg,no,0,.jpg,5.2646484375,263279bc7c2356f986765629a81ffac9,data/brain_tumor_dataset/no/no 2.jpg
+no 3.jpg,no,0,.jpg,6.083984375,4f28a2b3616278493eba7610efa300ca,data/brain_tumor_dataset/no/no 3.jpg
+no 4.jpg,no,0,.jpg,14.203125,f11fea5655ad9a8a49edc1584f003cc3,data/brain_tumor_dataset/no/no 4.jpg
+no 5.jpeg,no,0,.jpeg,27.7587890625,f86138482351cefd2ee392694bf16192,data/brain_tumor_dataset/no/no 5.jpeg
+no 6.jpg,no,0,.jpg,7.765625,6d3cd89ba4e6da860ad7c9e18e73db77,data/brain_tumor_dataset/no/no 6.jpg
+no 7.jpeg,no,0,.jpeg,80.3623046875,e42b3eea55b05907ab362e2789dc2afa,data/brain_tumor_dataset/no/no 7.jpeg
+no 8.jpg,no,0,.jpg,26.099609375,e02821dfe2d1b05992efa35fbf3c8aed,data/brain_tumor_dataset/no/no 8.jpg
+no 89.jpg,no,0,.jpg,37.4951171875,be6a265f8be19e345c0048d55301e693,data/brain_tumor_dataset/no/no 89.jpg
+no 9.png,no,0,.png,710.845703125,1b58d3f39cfa73a31131cfbb0356baf9,data/brain_tumor_dataset/no/no 9.png
+no 90.jpg,no,0,.jpg,14.6611328125,51800e47d85231ff3af5d8dd02c35e43,data/brain_tumor_dataset/no/no 90.jpg
+no 91.jpeg,no,0,.jpeg,54.068359375,fc9587b2e7b601e7778290afe3ce0781,data/brain_tumor_dataset/no/no 91.jpeg
+no 92.jpg,no,0,.jpg,4.9150390625,85eb1d4246b6f1a539a7c0aa8ff49126,data/brain_tumor_dataset/no/no 92.jpg
+no 923.jpg,no,0,.jpg,5.0478515625,fa4bd87d05989bab0cdba4903989216c,data/brain_tumor_dataset/no/no 923.jpg
+no 94.jpg,no,0,.jpg,53.2431640625,e99db0ba8b8a671697f74245bf5f5ac8,data/brain_tumor_dataset/no/no 94.jpg
+no 95.jpg,no,0,.jpg,39.2666015625,083b5fb9b7819e3c4dc5e9b3a7b824a0,data/brain_tumor_dataset/no/no 95.jpg
+no 96.jpg,no,0,.jpg,299.30859375,0fd660197f112597ad4225a48213405c,data/brain_tumor_dataset/no/no 96.jpg
+no 97.jpg,no,0,.jpg,27.6689453125,c3d649c8a07c2698d18245e2411b18ae,data/brain_tumor_dataset/no/no 97.jpg
+no 98.jpg,no,0,.jpg,153.9189453125,26344889747a45f401bb2ebae9e5b14a,data/brain_tumor_dataset/no/no 98.jpg
+no 99.jpg,no,0,.jpg,40.5703125,daa02cee711bec666750b39f25495511,data/brain_tumor_dataset/no/no 99.jpg
+no.jpg,no,0,.jpg,184.0107421875,4651f482a0a15c7958c89529f74f0965,data/brain_tumor_dataset/no/no.jpg

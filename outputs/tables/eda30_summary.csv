@@ -1,0 +1,12 @@
+item,value
+total images (canonical folder),253
+yes (tumor),155
+no (no tumor),98
+unique md5 hashes,228
+extra duplicate files,25
+"distinct image sizes (h,w)",184
+file extensions,".jpeg, .jpg, .png"
+mean intensity yes,70.46
+mean intensity no,52.06
+"train split (70%, seed 42)",177
+"test split (30%, seed 42)",76

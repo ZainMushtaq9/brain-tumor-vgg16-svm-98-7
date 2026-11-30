@@ -1,0 +1,5 @@
+,height,height,height,height,height,height,height,height,width,width,width,width,width,width,width,width,file_kb,file_kb,file_kb,file_kb,file_kb,file_kb,file_kb,file_kb
+,count,mean,std,min,25%,50%,75%,max,count,mean,std,min,25%,50%,75%,max,count,mean,std,min,25%,50%,75%,max
+label,,,,,,,,,,,,,,,,,,,,,,,,
+no,98.0,342.2,182.4,168.0,225.0,251.0,442.0,1080.0,98.0,343.2,231.9,150.0,218.0,231.0,426.0,1920.0,98.0,36.7,83.7,3.4,5.7,7.7,33.5,710.8
+yes,155.0,413.7,226.7,173.0,296.5,344.0,405.5,1427.0,155.0,361.2,207.7,178.0,250.0,288.0,354.0,1275.0,155.0,31.4,36.7,4.7,16.2,21.0,29.9,298.0
