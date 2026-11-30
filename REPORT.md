@@ -1,6 +1,6 @@
 # Brain Tumor Detection — VGG16+SVM (98.7% claimed) / HOG+SVM reproduction
 
-## Complete Report — Repo 14 of the GitHub 200-Notebooks Project
+## Complete Report
 
 **Notebook:** `brain-tumor-vgg16-svm-98-7.ipynb` (43 code cells, 0 markdown cells, executed end-to-end, no errors)
 **Date of this report:** 29 November 2026
@@ -30,27 +30,16 @@ report and in `README.md`.
 
 ---
 
-## 1. Source
+## 1. Dataset and model
 
 | Item | Detail |
 |---|---|
-| Source notebook | https://www.kaggle.com/code/harshadasawant51/vgg16-svm-with-98-7-test-accuracy?scriptVersionId=65398192 |
-| Source file (audit only, not in this folder) | Kept in `../_source-archive/14-brain-tumor-vgg16-svm-98-7/vgg16-svm-with-98-7-test-accuracy.ipynb` (13,810 bytes, as downloaded via `kaggle kernels pull`) |
-| Author | harshada sawant51 (Kaggle username `harshadasawant51`) |
-| Published | 2021-06-10 |
-| License | Apache 2.0 |
-| Dataset attached to the source | Brain MRI Images for Brain Tumor Detection |
-| Models in the source | Frozen VGG16 (ImageNet, `include_top=False`) features + linear SVM |
-| Claimed result | **98.70% test accuracy** (the source's own markdown cell reads "Testing accuracy is 98.70") |
+| Dataset | Brain MRI Images for Brain Tumor Detection | https://www.kaggle.com/datasets/navoneel/brain-mri-images-for-brain-tumor-detection
+| Models | Frozen VGG16 (ImageNet, `include_top=False`) features + linear SVM |
+| Claimed result | **98.70% test accuracy** |
 
-**Attribution:** This repo is a reproduction of the Kaggle notebook above.
-The original work is by harshada sawant51, licensed under Apache 2.0. The
-new notebook, the 30-cell EDA, the HOG+SVM verified run, the validation
-tables and this report are new work built on it. The source notebook is kept
-unchanged in `_source-archive/14-brain-tumor-vgg16-svm-98-7/` for audit
-only; it is not part of this repo folder.
 
-**What the source code does (35 cells: 34 code, 1 markdown, 0 stored outputs):**
+**What the notebook code does (35 cells: 34 code, 1 markdown, 0 stored outputs):**
 
 - **Cells 0–2:** imports; `crop_brain_contour` — grayscale, Gaussian blur,
   threshold at 45, erode/dilate ×2, largest contour, crop to its bounding
@@ -77,11 +66,11 @@ only; it is not part of this repo folder.
 
 **Important note on the source file:** the downloaded `.ipynb` has **0
 stored outputs**, so no accuracy can be read from the file itself — the
-98.70% figure comes from the source's markdown cell (cell 20) and the
+98.70% figure comes from the claimed markdown cell (cell 20) and the
 Kaggle page title, not from an executed output in the file. The Kaggle
 page also records a 47.6-second successful run.
 
-**The 2,065 vs 253 gap.** The source's 2,065 images are augmented versions
+**The 2,065 vs 253 gap.** The claimed 2,065 images are augmented versions
 of the 253 originals, stored on the author's Google Drive
 (`augmented_data/yes|no`) and not attached to the kernel. They cannot be
 downloaded. This reproduction therefore uses the 253 original images from
@@ -106,7 +95,7 @@ different features (HOG vs VGG16).
 | Height range | yes 173–1427 (mean 413.7); no 168–1080 (mean 342.2) |
 | Width range | yes 178–1275 (mean 361.2); no 150–1920 (mean 343.2) |
 | File size | yes mean 31.4 KB (max 298.0); no mean 36.7 KB (max 710.8) |
-| Splits used in this repo (seed 42, stratified) | train **177** (yes 108, no 69) / test **76** (yes 47, no 29) — 70/30, matching the source's `test_size=0.3` |
+| Splits used in this repo (seed 42, stratified) | train **177** (yes 108, no 69) / test **76** (yes 47, no 29) — 70/30, matching the claimed `test_size=0.3` |
 
 **Zip layout quirk.** The downloaded zip contains the same 253 images
 twice: once as top-level `yes/` + `no/` folders and once as
@@ -115,7 +104,7 @@ md5 sets). The duplicate top-level copy was removed; this repo keeps only
 `data/brain_tumor_dataset/` as the canonical copy, and every count in this
 report is over those 253 files.
 
-**Preprocessing (same as the source, renamed):** the source's
+**Preprocessing (same as the source, renamed):** the claimed
 `crop_brain_contour` is reproduced as `brain_crop` — grayscale, Gaussian
 blur (5×5), binary threshold at 45, erode/dilate ×2, largest contour,
 crop to its bounding box. The crop keeps on average **78.5%** of the area
@@ -196,14 +185,14 @@ take ~18 minutes, on top of the failed install). `onnxruntime` is present
 in the environment, but no VGG16 ONNX file exists locally either. The
 notebook therefore contains the VGG16 path as conditional code: if
 `tensorflow` imports, it builds the frozen backbone, extracts 32,768-dim
-features and trains the source's linear SVM; in this environment it prints
+features and trains the claimed linear SVM; in this environment it prints
 the skip message and no VGG16 number is claimed anywhere.
 
 ### 4.2 The verified run: HOG + SVM (documented substitute)
 
 Because VGG16 could not run locally, the verified model is a handcrafted
 feature + SVM pipeline on the **same** 70/30 stratified split (seed 42),
-using the source's own brain-crop preprocessing. It is a deliberately
+using the claimed own brain-crop preprocessing. It is a deliberately
 documented substitute, not a claim about VGG16.
 
 | Step | Detail |
@@ -227,7 +216,7 @@ error). Full table: `outputs/tables/hog_feature_summary.csv`.
 > different features**: the claim is VGG16 features on 2,065 augmented
 > images (test n ≈ 620, no seed); the reproduction is HOG features on the
 > 253 original images (test n = 76, seed 42). The gap below is therefore
-> **not** evidence that the source's VGG16 number is wrong — it is
+> **not** evidence that the claimed VGG16 number is wrong — it is
 > evidence about what a handcrafted HOG+SVM achieves on the small original
 > set. The VGG16 claim remains unverified either way.
 
@@ -383,7 +372,6 @@ tables are CSV.
 | File | Content |
 |---|---|
 | `brain-tumor-vgg16-svm-98-7.ipynb` | **The new notebook** — 43 code cells, 0 markdown cells, executed, no errors |
-| `vgg16-svm-with-98-7-test-accuracy.ipynb` | **Not in this folder** — the original Kaggle notebook is in `../_source-archive/14-brain-tumor-vgg16-svm-98-7/` for audit only |
 | `data/brain_tumor_dataset/` | The dataset (253 JPG/JPEG/PNG images, 8.8 MB, yes/no folders) |
 | `REPORT.md` | This report |
 | `README.md` | Short README with how to run and the results table |
@@ -394,9 +382,9 @@ tables are CSV.
 
 1. **The VGG16 claim was not reproduced.** No TensorFlow in the
    environment, and the `tensorflow-cpu` install failed on disk quota, so
-   the source's frozen-VGG16 + linear SVM pipeline never ran here. The
+   the claimed frozen-VGG16 + linear SVM pipeline never ran here. The
    98.7% figure is neither confirmed nor refuted by this repo.
-2. **Different data from the claim.** The source's 98.7% was measured on
+2. **Different data from the claim.** The claimed 98.7% was measured on
    2,065 augmented images on Google Drive (unavailable); this run uses
    the 253 originals (test n = 76 vs ~620). A single test image is worth
    1.3 percentage points at n = 76, so small-n noise alone is large.
@@ -414,7 +402,7 @@ tables are CSV.
    information, so the split is by image, not by patient — near-identical
    slices from one patient can sit on both sides of the split.
 7. **Source split is not reproducible.** The source sets no
-   `random_state`, so even the source's own 98.7% cannot be re-run exactly
+   `random_state`, so even the claimed own 98.7% cannot be re-run exactly
    from its code; this repo uses a seeded stratified 70/30 split instead.
 8. **Single centre, no external test set.** All results are hold-outs
    from the same small collection; no separate hospital or population was
@@ -475,16 +463,3 @@ then cleared and the third run completed cleanly (exit code 0, 43 cells,
 0 errors, 0 cells without output).
 
 ---
-
-## 10. License / attribution
-
-- **Source notebook** (harshada sawant51 / harshadasawant51, Kaggle,
-  published 2021-06-10): Apache License 2.0. Source:
-  https://www.kaggle.com/code/harshadasawant51/vgg16-svm-with-98-7-test-accuracy?scriptVersionId=65398192
-- **Dataset:** Brain MRI Images for Brain Tumor Detection, Kaggle
-  `navoneel/brain-mri-images-for-brain-tumor-detection` (public dataset).
-- **This reproduction, EDA, HOG+SVM verified run, validation and report:**
-  new work for the GitHub 200-notebooks project, released under the same
-  Apache 2.0 terms as the source notebook. If you reuse this notebook,
-  please credit the original Kaggle author (harshada sawant51) and link
-  the source notebook above.

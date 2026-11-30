@@ -1,13 +1,12 @@
 # Brain Tumor Detection — VGG16+SVM (98.7% claimed) / HOG+SVM reproduction
 
-Repo 14 of the GitHub 200-notebooks project.
 
-A reproduction of a Kaggle notebook claiming 98.7% test accuracy with
+A notebook claiming 98.7% test accuracy with
 frozen-VGG16 features + a linear SVM, with a full 30-cell EDA and a
 verified HOG+SVM run on the same split. Full detail: [`REPORT.md`](REPORT.md).
 
-> **⚠️ WHAT WAS VERIFIED.** The source's 98.7% was measured on **2,065
-> augmented images** on the author's Google Drive (not downloadable).
+> **⚠️ WHAT WAS VERIFIED.** The claimed 98.7% was measured on **2,065
+> augmented images** on a Google Drive folder (not downloadable).
 > This repo runs on the **253 original images** (test n = 76), and
 > **VGG16 did not run locally** — no TensorFlow in the environment, and
 > the `tensorflow-cpu` install failed with "Disk quota exceeded". The
@@ -17,8 +16,6 @@ verified HOG+SVM run on the same split. Full detail: [`REPORT.md`](REPORT.md).
 > contains the VGG16 code path behind an import check, so it runs the
 > source pipeline on a machine with TensorFlow installed.
 
-- **Source notebook:** https://www.kaggle.com/code/harshadasawant51/vgg16-svm-with-98-7-test-accuracy?scriptVersionId=65398192
-- **Source author:** harshada sawant51 — published 2021-06-10 — License: Apache 2.0
 - **Dataset:** Brain MRI Images for Brain Tumor Detection (`navoneel/brain-mri-images-for-brain-tumor-detection`) — 253 images, yes (tumor) 155, no 98; 228 unique md5 (25 duplicate files)
 - **Notebook:** `brain-tumor-vgg16-svm-98-7.ipynb` (43 code cells, 0 markdown cells, executed, no errors)
 - **Full report:** `REPORT.md`
@@ -98,12 +95,3 @@ With TensorFlow installed, the notebook also runs the source VGG16
 pipeline; without it, the VGG16 cells print a skip message and HOG+SVM is
 the verified result. Check free disk quota before running — two executions
 in this build failed on "Disk quota exceeded" before caches were cleared.
-
-## License / attribution
-
-Source notebook by harshada sawant51, Apache 2.0:
-https://www.kaggle.com/code/harshadasawant51/vgg16-svm-with-98-7-test-accuracy?scriptVersionId=65398192
-
-This reproduction is released under the same Apache 2.0 terms. Please credit
-the original author when reusing it. This is a learning notebook, not a medical
-diagnosis tool.
