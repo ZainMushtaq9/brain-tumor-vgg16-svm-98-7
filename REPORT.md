@@ -1,353 +1,171 @@
-# Brain Tumor Detection — VGG16+SVM / HOG+SVM
-## Complete Report
-**Notebook:** `brain-tumor-vgg16-svm-98-7.ipynb` (43 code cells, 0 markdown cells, executed end-to-end, no errors)
-**Date of this report:** 29 November 2026
-**Seed used everywhere:** 42
-**No-markdown rebuild (29 November 2026, user rule):** the notebook contains
-**0 markdown cells — code cells only**. All 30 EDA cells are code cells, each
-starting with a short `print("EDA N")` line. All explanation lives in this
-report and in `README.md`.
----
-## 1. Dataset and model
-| Item | Detail |
+# Brain Tumour Detection from MRI: Hand-Crafted HOG, DCT and LBP Features with SVM
+
+## 1. Title
+
+Brain Tumour Detection from MRI: Brain-Crop, 1,804 Hand-Crafted HOG, DCT and LBP Features, md5 Deduplication and an RBF-SVM
+
+## 2. Abstract
+
+This project detects brain tumours from MRI slices — 253 files in `yes/` (155) and `no/` (98) folders. Two facts shape the whole notebook. First, 25 of the 253 files are byte-duplicates of other files (22 duplicate groups, largest 4 copies), so a random split would put identical images on both sides; the files are deduplicated by md5 hash before splitting, leaving 228 unique images (141 tumour, 87 no tumour). Second, despite the folder name, the executed pipeline uses **no pretrained network**: each image is described by 1,804 hand-crafted features (HOG, DCT band energies, LBP texture, intensity, colour, a tumour-candidate mask fraction and a brain-crop coverage fraction), and seven models are compared on a stratified 70/30 split.
+
+The best model by macro-F1 is the plain RBF-SVM: test accuracy **0.8406**, macro-F1 **0.8289**, tumour recall 0.8837, no-tumour recall 0.7692, CV accuracy 0.8492. The explicit leak check shows the duplicates did not inflate this result (same model: 0.8158 with duplicates kept, 0.8261 deduped) — but the check is run and reported either way, because duplicates straddling a split are exactly how inflated scores happen. The quality-gate verdict is ceiling-limited: train accuracy 0.9748 against test 0.8406 (gap 0.1343) on 69 test images, with HOG carrying 96.32% of the Random Forest importance.
+
+## 3. Gap
+
+Two problems sit in this dataset and in how it is usually handled. First, the duplicates: 25 of 253 files are exact copies, and a naive random split scatters them across train and test, so the model is partly tested on images it has already seen. Most notebooks never hash the files, so they never know. Second, the naming: the folder is labelled as a VGG16 project, but the executed notebook extracts hand-crafted features and never loads a pretrained network — a reader who trusts the label would misunderstand what was actually done and what the 0.8406 measures.
+
+What was missing was a notebook that deduplicates by content hash before splitting, runs the with-duplicates vs deduped comparison explicitly, and reports the pipeline as it actually ran — hand-crafted features and SVM, no pretrained network — with the naming mismatch stated in the open.
+
+## 4. Innovation
+
+- **md5 deduplication before the split.** Every file is hashed; 253 files collapse to 228 unique images (25 extra copies removed, 22 duplicate groups, largest group 4 copies). The split is drawn on the deduplicated set, so no identical image can appear on both sides.
+- **Explicit leak check.** The same model (SVM + PCA50) is scored with duplicates kept (test accuracy 0.8158, n=76) and deduped (0.8261, n=69). The difference is the size of the duplicate-leak inflation — here it is negative, and that null result is reported rather than dropped.
+- **Brain-crop preprocessing.** Each slice is cropped to the largest contour (Gaussian blur, threshold 45, erode/dilate, bounding box) before features are extracted; the crop coverage itself becomes a feature — and it is the single most label-correlated interpretable feature (r = 0.5322), because tumours change the detected brain area.
+- **1,804 hand-crafted features, honestly labelled.** HOG (1,764), DCT zigzag bands (17), LBP histogram (10), intensity (4), colour (7), tumour-candidate mask fraction and crop fraction (2). No pretrained network is used, and the report says so.
+- **Feature-family importance.** Random Forest importance is summed by family: HOG 0.9632, intensity+colour 0.0168, DCT 0.0156, LBP 0.0044 — the shape features do essentially all the work.
+
+## 5. Methodology
+
+1. **Locate** the local folder `data/brain_tumor_dataset` with `yes/` and `no/` subfolders.
+2. **Load the feature cache** `features.csv` (253 rows × 1,807 columns: file, md5, label + 1,804 features) when present; otherwise extract features from the images with checkpointing.
+3. **Explore:** class counts (yes 155, no 98), majority baseline 0.6126, md5 duplicate analysis (228 unique of 253), mean intensity and crop coverage per class, class-count/intensity/crop panels, intensity histograms, sample images.
+4. **Check correlations** of the 13 interpretable features with the tumour label (crop_frac 0.5322 highest).
+5. **Deduplicate** by md5, keeping the first copy: 228 images (yes 141, no 87); feature matrix 228 × 1,804, 0 NaN, 0 infinite.
+6. **Split** stratified 70/30 with `random_state=42`: train 159 images (98 tumour), test 69 images (43 tumour).
+7. **Train** seven models: RBF-SVM, RBF-SVM + PCA50, linear SVM, logistic regression + PCA50, Random Forest (300 trees), XGBoost (300 trees, depth 3); plus a grid-searched RBF-SVM + PCA50 (C 0.1/1/10 × gamma scale/0.01, best C=1, gamma=scale, inner CV macro-F1 0.8297).
+8. **Validate** with 5-fold stratified cross-validation on the training images only, scoring accuracy and macro-F1.
+9. **Run the leak check:** the same SVM + PCA50 pipeline on the with-duplicates split (253 files) vs the deduped split (228 images).
+10. **Evaluate** on the 69 held-out test images: accuracy, precision, tumour/no-tumour recall, macro-F1, ROC-AUC where the model gives probabilities, classification report, ROC curves, confusion matrix and feature importance. All metrics are saved to `results_summary.csv`.
+
+## 6. Dataset
+
+The data are the brain MRI tumour-detection image set (`brain_tumor_dataset`, `yes/` and `no/` folders) — factual provenance only; no external notebook or author is referenced here. The image files are **not** shipped in the repository; the figures in this report are the notebook's own plots.
+
+| Item | Value |
 |---|---|
-| Dataset | Brain MRI Images for Brain Tumor Detection |
-| Models | Frozen VGG16 (ImageNet, `include_top=False`) features + linear SVM |
-**What the notebook code does (35 cells: 34 code, 1 markdown, 0 stored outputs):**
-- **Cells 0–2:** imports; `crop_brain_contour` — grayscale, Gaussian blur,
-threshold at 45, erode/dilate ×2, largest contour, crop to its bounding
-box; `load_data` — read each image, crop, resize to 256×256, divide by
-255, label 1 if the folder name ends in `yes`, else 0, then shuffle.
-- **Cells 3–5:** Google Colab drive mount; paths
-`/content/drive/My Drive/augmented_data/yes` and `.../no`; loads
-**2,065 images** (`X` shape 2065×256×256×3, `y` shape 2065×1) — these
-dataset files.
-- **Cells 6–7:** `train_test_split(X, y, test_size=0.3)` — **no
-`random_state` is set**, so the split is not reproducible.
-- **Cells 8–11:** `VGG16(input_shape=(256,256,3), include_top=False,
-weights='imagenet')`, all layers frozen; model saved to Drive.
-- **Cells 12–16:** `VGG_model.predict` on train and test, reshape to
-(n, 8×8×512 = 32,768).
-- **Cells 18–19:** `svm.SVC(kernel='linear')`, fit on train features,
-predict test; `metrics.accuracy_score(y_test, y_pred)`.
-- **Cell 20 (markdown):** "Testing accuracy is 98.70".
-- **Cell 21:** accuracy / precision / recall / F1 printout.
-- **Cells 22–24:** confusion-matrix plot + print.
-- **Cells 25–34:** save the SVM with pickle; single-image demo (loads a
-`no` image, predicts "No tumor detected").
-**Important note on the file:** the downloaded `.ipynb` has **0
-stored outputs**, so no accuracy can be read from the file itself — the
-headline figure, not from an executed output in the file.
-page also records a 47.6-second successful run.
-of the 253 originals, stored on the author's Google Drive
-(`augmented_data/yes|no`) and not attached to the kernel. They cannot be
-downloaded. This run therefore uses the 253 original images from
-the attached dataset. Any comparison with 98.7% must carry that caveat:
-different data (originals vs augmented), different n (test 76 vs ~620),
-different features (HOG vs VGG16).
----
-## 2. Dataset
-| Item | Detail |
-|---|---|
-| Dataset | Brain MRI Images for Brain Tumor Detection |
-| Dataset slug used | `navoneel/brain-mri-images-for-brain-tumor-detection` |
-| Local copy in this repo | `data/brain_tumor_dataset/` (253 images, 8.8 MB) |
-| Images | **253** — yes (tumor) **155 (61.26%)**, no (no tumor) **98 (38.74%)** |
-| Majority-class baseline | Always predicting "yes": **0.6126** |
-| File formats | JPG 245, JPEG 6, PNG 2 |
-| Unique images (md5) | **228 of 253** — 22 duplicate groups, 25 extra duplicate files (see EDA 20) |
-| Distinct image sizes (h×w) | **184** — most common 225×225 (18 images), then 630×630 (10) |
-| Height range | yes 173–1427 (mean 413.7); no 168–1080 (mean 342.2) |
-| Width range | yes 178–1275 (mean 361.2); no 150–1920 (mean 343.2) |
-| File size | yes mean 31.4 KB (max 298.0); no mean 36.7 KB (max 710.8) |
-| Splits used in this repo (seed 42, stratified) | train **177** (yes 108, no 69) / test **76** (yes 47, no 29) — 70/30, matching `test_size=0.3` |
-**Zip layout quirk.** The downloaded zip contains the same 253 images
-twice: once as top-level `yes/` + `no/` folders and once as
-`brain_tumor_dataset/yes|no/`. The two copies are byte-identical (identical
-md5 sets). The duplicate top-level copy was removed; this repo keeps only
-`data/brain_tumor_dataset/` as the canonical copy, and every count in this
-report is over those 253 files.
-`crop_brain_contour` is verified as `brain_crop` — grayscale, Gaussian
-blur (5×5), binary threshold at 45, erode/dilate ×2, largest contour,
-crop to its bounding box. The crop keeps on average **78.5%** of the area
-for yes images and **59.0%** for no images (EDA 14). Cropped images are
-resized to 224×224 RGB for the (conditional) VGG16 path and to 128×128
-grayscale for HOG.
----
-## 3. EDA summary — 30 cells
-The notebook contains **exactly 30 EDA code cells**, each as a code cell only
-(no markdown heading — the notebook has 0 markdown cells). Each EDA code cell
-starts with a short `print("EDA N")` line. Every cell produces a real output
-(table or chart). All EDA cells work on copies of the data (`inv_df`,
-`dim_df`, `gray_df`, `crop_df`), so they cannot change the training data or
-the results. Sample images are drawn with the fixed seed 42.
-| # | EDA cell | What it shows | Key finding |
+| Files total | 253 (yes 155, no 98) |
+| Unique images by md5 | 228 of 253 (25 extra duplicate files) |
+| Duplicate groups | 22, largest group 4 copies |
+| Images after md5 dedupe | 228 (yes 141, no 87) |
+| Majority baseline (always yes) | 0.6126 |
+| Features per image | 1,804 (HOG 1,764, DCT 17, LBP 10, intensity 4, colour 7, mask + crop 2) |
+| Feature cache | `features.csv`, 253 rows × 1,807 columns |
+| NaN / infinite values | 0 / 0 |
+| Train images | 159 (98 tumour) |
+| Test images | 69 (43 tumour) |
+
+Mean intensity (128×128 cropped): no tumour 77.96 ± 47.87, tumour 85.47 ± 54.55. Brain-crop coverage: no tumour 0.590 ± 0.151, tumour 0.785 ± 0.152. Overall feature means: intensity 82.56 ± 18.72, mask fraction 0.343 ± 0.079, crop fraction 0.710 ± 0.179.
+
+![Class counts, mean intensity and brain-crop coverage by class](figures/eda-panels.png)
+
+![Mean intensity histograms by class](figures/mean-intensity-histograms.png)
+
+![Sample images, 4 tumour + 4 no tumour](figures/sample-images.png)
+
+## 7. Results
+
+All numbers below come from the executed notebook outputs and `results_summary.csv`. Nothing is estimated or rounded beyond the four decimals shown.
+
+### Cross-validation (5-fold, training images only)
+
+| Model | CV accuracy | CV F1 (macro) | CV F1 std |
 |---|---|---|---|
-| 1 | Inventory shape, columns, dtypes | Shape, columns, dtypes | (253, 8): file, label, code, ext, file_kb, md5, path |
-| 2 | First 10 inventory rows | `head(10)` | First rows are `no` files (`1 no.jpeg`, `10 no.jpg`, …) |
-| 3 | Last 10 inventory rows | `tail(10)` | Last rows are `yes` files (`Y91.jpg` … `Y96.jpg`) |
-| 4 | File extensions | Extension counts | JPG 245, JPEG 6, PNG 2 |
-| 5 | Class counts and % + bar chart | Counts, % | yes 155 (61.26%), no 98 (38.74%) |
-| 6 | Binary balance | Counts, ratio, baseline | yes:no = 1.582; majority baseline 0.6126 |
-| 7 | Sample image grid 4×4 | 8 yes + 8 no images | Real MRI slices; tumor images show bright masses, no-tumor slices are darker and emptier |
-| 8 | Original image dimensions | Height × width counts | 184 distinct sizes; most common 225×225 (n=18) |
-| 9 | Size stats per class | Min/max/mean height, width, KB | yes taller on average (413.7 vs 342.2 px) |
-| 10 | File size (KB) per class + boxplot | Mean/std/min/max per class | no mean 36.7 KB (max 710.8 — one very large file); yes mean 31.4 KB |
-| 11 | Mean intensity per class (all images, 128×128) | Bar chart | yes 70.46 vs no 52.06 |
-| 12 | Intensity histograms per class | 2 histograms | yes distribution shifted right; heavy overlap |
-| 13 | Crop before/after | Side-by-side images | Cropping removes black borders/scan text, keeps the brain |
-| 14 | Crop coverage (kept fraction) | Mean ± std per class | yes 0.785 ± 0.152, no 0.590 ± 0.151; 32 images keep <50%, 13 keep 100% |
-| 15 | Mean image per class | 2 mean images | Class means show the same head layout, yes brighter in the centre |
-| 16 | Std image per class | 2 std images | Variation concentrates in the brain region, not the background |
-| 17 | Intensity stats table per class | Mean/std/max/min | yes mean 70.46 ± 21.50, std 58.29; no mean 52.06 ± 20.91, std 52.41; pixels span 0–255 |
-| 18 | RGB channel means per class | R/G/B means + chart | no R 52.05 G 52.06 B 52.10; yes R 70.39 G 70.48 B 70.49 — channels are nearly equal |
-| 19 | Intensity percentiles per class | p5/p25/p50/p75/p95 | yes p50 66.57, no p50 49.29; yes p95 108.64, no p95 86.17 |
-| 20 | Duplicates | Filename and md5 duplicates | **25 extra duplicate files** (228 unique md5 of 253); one group has 4 copies (`Y30/Y38/Y54/Y70.jpg`) |
-| 21 | Yes sample grid | 8 tumor images | Bright masses visible in most; some slices look near-normal |
-| 22 | No sample grid | 8 no-tumor images | Darker, sparser slices |
-| 23 | Aspect ratio | Width/height per class | yes mean 0.868, no mean 0.999; 45 of 253 are square |
-| 24 | Grayscale vs colour check | Mean abs channel differences | **235 of 253 images are effectively grayscale** (all channel diffs < 1.0) |
-| 25 | Filename patterns | Prefix counts by class | yes: `Y` ×155; no: `no` ×72, `N` ×14, `No` ×12 |
-| 26 | Pixel distribution of cropped images | Histograms, yes vs no | Cropped yes pixels mean 85.5 (std 59.6); no mean 78.0 (std 53.8) |
-| 27 | Brightness by class + t-test | Boxplot, Welch t-test | yes 70.46 vs no 52.06, **t = 6.743, p < 0.0001** |
-| 28 | Contrast by class + t-test | Boxplot, Welch t-test | yes std 58.29 vs no 52.41, **t = 3.670, p = 0.0003** |
-| 29 | Class-signal summary | Means table + note | Brightness/contrast differ significantly but overlap heavily — no threshold separates the classes |
-| 30 | EDA summary table | Totals, classes, duplicates, splits | 253 images, 228 unique, 184 sizes, train 177 / test 76 |
-**Main EDA conclusions:** the classes are imbalanced toward tumor
-(61.3% yes); images vary wildly in size (184 distinct dimensions, heights
-168–1427 px), so resizing is mandatory; the brain-crop keeps far less of
-no-tumor images (59% vs 79% of area), which is itself a weak signal; tumor
-images are significantly brighter (mean 70.46 vs 52.06, p < 0.0001) and
-slightly higher-contrast, but the distributions overlap so much that no
-brightness threshold can classify them; 235 of 253 images are effectively
-grayscale despite being stored as 3-channel files; and the dataset contains
-25 byte-identical duplicate files, which were kept () but
-can leak across the split (see Limitations §8).
----
-## 4. Models
-### 4.1 What was attempted for VGG16 (and why it did not run)
-The notebook pipeline is frozen-VGG16 (ImageNet) features + linear SVM.
-This environment (`~/workspace/venv_nb`, Python 3.12.3) has **no
-TensorFlow and no PyTorch**, and no VGG16 weights on disk. An install was
-attempted (`pip install tensorflow-cpu` into `venv_nb`, ~14 min): it
-failed with `OSError: [Errno 122] Disk quota exceeded`, and the partially
-installed dependencies (protobuf, libclang, flatbuffers, termcolor, wrapt,
-namex) were removed again afterwards. The 528 MB VGG16 weights file was
-not downloaded (the proxy runs at ~500 KB/s, so the weights alone would
-take ~18 minutes, on top of the failed install). `onnxruntime` is present
-in the environment, but no VGG16 ONNX file exists locally either. The
-notebook therefore contains the VGG16 path as conditional code: if
-`tensorflow` imports, it builds the frozen backbone, extracts 32,768-dim
-### 4.2 The verified run: HOG + SVM (documented substitute)
-Because VGG16 could not run locally, the verified model is a handcrafted
-feature + SVM pipeline on the **same** 70/30 stratified split (seed 42),
-using the brain-crop preprocessing. It is a deliberately
-documented substitute, not a claim about VGG16.
-| Step | Detail |
-|---|---|
-| Preprocessing | Source's brain-crop (`brain_crop`), resize to 128×128 grayscale |
-| Features | HOG — 9 orientations, 16×16 pixels per cell, 2×2 cells per block → **1,764 dims** per image |
-| Scaling | `StandardScaler`, fit on train only |
-| Classifiers | `SVC(kernel='linear', C=1.0)` and `SVC(kernel='rbf', C=1.0)`, seed 42 |
-| Split | 70/30 stratified, seed 42 → train 177 (yes 108, no 69), test 76 (yes 47, no 29) |
-| Validation | 5-fold CV (StratifiedKFold, shuffle, seed 42) for the RBF model |
-Feature checks: HOG matrix (253, 1,764); no NaN/inf (the SVMs fit without
-error). Full table: `outputs/tables/hog_feature_summary.csv`.
----
-## 5. Results
-| Model | Verified accuracy (this run) | Train accuracy | Precision | Recall | F1 | ROC-AUC |
-|---|---|---|---|---|---|---|
-| VGG16 frozen + linear SVM | **not run locally** — no TensorFlow; no number recorded | — | — | — | — | — |
-| HOG + RBF SVM (verified run) | **0.8289** (test, n = 76) | 0.9774 | 0.8269 | 0.9149 | 0.8687 | 0.8944 |
-| HOG + linear SVM (verified run) | **0.7632** (test, n = 76) | 1.0000 | 0.8372 | 0.7660 | 0.8000 | 0.8070 |
-Full table: `outputs/tables/model_comparison.csv`.
-**What this means:** the RBF SVM is the better verified model (test 0.8289
-vs 0.7632, ROC-AUC 0.8944 vs 0.8070). The linear SVM fits the training set
-perfectly (train 1.0000) yet tests worse — with 1,764 features and only 177
-training images it memorises the training set. The RBF model also overfits
-(train 0.9774 vs test 0.8289), but less badly. Both models beat the
-majority-class baseline (0.6126) by a wide margin, and the 5-fold CV
-accuracy (0.8536) agrees with the hold-out test (0.8289), so the test
-number is not a lucky split. The honest summary is: on the 253 original
-images, a handcrafted-feature SVM reaches the low-to-mid 80s; whether the
-the VGG16 features reach 98.7% on the augmented set could not be
-checked here.
-**Per-class test results (n = 76: yes 47, no 29)**
-HOG + RBF SVM:
-| Class | Precision | Recall | F1 | Support |
+| SVM (RBF) | 0.8492 | 0.8341 | 0.0456 |
+| SVM (RBF) + PCA50 | 0.8367 | 0.8297 | 0.0540 |
+| SVM (RBF) + PCA50, tuned | 0.8367 | 0.8297 | 0.0540 |
+| SVM (linear) | 0.8115 | 0.8026 | 0.0703 |
+| Logistic Regression + PCA50 | 0.7988 | 0.7908 | 0.0425 |
+| Random Forest | 0.8046 | 0.7767 | 0.0429 |
+| XGBoost | 0.7734 | 0.7471 | 0.0420 |
+
+Tuned SVM grid search: best params C=1, gamma=scale; inner CV macro-F1 0.8297 (identical to the untuned PCA50 model — the grid found the defaults).
+
+### Test set (n = 69; 43 tumour)
+
+| Model | Train accuracy | CV accuracy | Test accuracy | Precision | Recall (tumour) | Recall (no tumour) | F1 (macro) | ROC-AUC |
+|---|---|---|---|---|---|---|---|---|
+| SVM (RBF) | 0.9748 | 0.8492 | 0.8406 | 0.8636 | 0.8837 | 0.7692 | 0.8289 | — |
+| SVM (RBF) + PCA50 | 0.9434 | 0.8367 | 0.8261 | 0.8780 | 0.8372 | 0.8077 | 0.8175 | — |
+| SVM (RBF) + PCA50, tuned | 0.9434 | 0.8367 | 0.8261 | 0.8780 | 0.8372 | 0.8077 | 0.8175 | — |
+| Random Forest | 1.0000 | 0.8046 | 0.8116 | 0.8125 | 0.9070 | 0.6538 | 0.7903 | 0.8877 |
+| XGBoost | 1.0000 | 0.7734 | 0.7971 | 0.8222 | 0.8605 | 0.6923 | 0.7805 | 0.8998 |
+| SVM (linear) | 1.0000 | 0.8115 | 0.7391 | 0.8205 | 0.7442 | 0.7308 | 0.7295 | — |
+| Logistic Regression + PCA50 | 0.9748 | 0.7988 | 0.7101 | 0.7674 | 0.7674 | 0.6154 | 0.6914 | 0.8095 |
+
+Best model on macro-F1: **SVM (RBF)**. ROC-AUC is blank for the SVM and linear models because plain SVC gives no probabilities. XGBoost has the best ROC-AUC (0.8998) but a lower macro-F1 (0.7805) than the SVM.
+
+### Classification report — SVM (RBF), test set (n = 69)
+
+| Class | Precision | Recall | F1-score | Support |
 |---|---|---|---|---|
-| no | 0.8333 | 0.6897 | 0.7547 | 29 |
-| yes | 0.8269 | 0.9149 | 0.8687 | 47 |
-HOG + linear SVM:
-| Class | Precision | Recall | F1 | Support |
+| no tumour | 0.8000 | 0.7692 | 0.7843 | 26 |
+| tumour | 0.8636 | 0.8837 | 0.8736 | 43 |
+| **Accuracy** | | | **0.8406** | **69** |
+| Macro avg | 0.8318 | 0.8265 | 0.8289 | 69 |
+| Weighted avg | 0.8397 | 0.8406 | 0.8399 | 69 |
+
+### Duplicate-leak check (same model: SVM + PCA50)
+
+| Split | Test accuracy | Test n |
+|---|---|---|
+| With duplicates kept (253 files) | 0.8158 | 76 |
+| Deduped (228 images) | 0.8261 | 69 |
+
+The duplicates did not inflate the score here — the with-duplicates accuracy is lower — but the check is the point: without it, there is no way to know.
+
+![ROC curves and confusion matrix — SVM (RBF)](figures/roc-confusion.png)
+
+### Feature importance (Random Forest, top 15)
+
+hog_593 0.0102, crop_frac 0.0079, hog_607 0.0077, hog_868 0.0065, hog_841 0.0059, hog_603 0.0056, hog_635 0.0056, hog_634 0.0054, hog_739 0.0052, hog_592 0.0051, hog_633 0.0049, hog_924 0.0048, hog_1072 0.0046, hog_712 0.0046, dct_band_0 0.0044.
+
+Importance by feature family: HOG 0.9632, intensity+colour 0.0168, DCT 0.0156, LBP 0.0044.
+
+![Random Forest feature importance (top 15)](figures/feature-importance-rf.png)
+
+## 8. Validation
+
+- **Cross-validation:** 5-fold stratified CV on the 159 training images. SVM (RBF) leads on CV accuracy (0.8492) and CV macro-F1 (0.8341); its test accuracy (0.8406) sits within 0.01 of CV, so the test result is not a lucky split.
+- **Train/test gap:** SVM (RBF) train 0.9748 vs test 0.8406 (gap 0.1343); Random Forest 1.0000 vs 0.8116 (gap 0.1884); XGBoost 1.0000 vs 0.7971 (gap 0.2029); linear SVM 1.0000 vs 0.7391 (gap 0.2609). The trees and the linear SVM memorise the training images; the RBF-SVM's gap is the smallest.
+- **Overfit / underfit verdict:** ceiling-limited for the best model, with an overfitting warning attached: the 0.1343 train–test gap and the 1.0000 train accuracy of the tree models show the 159-image training set is small enough to memorise, and the 69-image test set is small enough that one image is 1.45 points of accuracy. The models are limited by the data, not by the training — but the gap is large enough that the 0.8406 should be read with its confidence interval in mind.
+- **Naming correction:** the working folder is labelled as a VGG16 project, but the executed notebook extracts hand-crafted features and never loads a pretrained network. The 0.8406 in this report is a hand-crafted-feature result, and the title above says so. A VGG16-embedding comparison is listed in the future plan as work not yet done.
+- **Data quality:** 0 missing and 0 infinite feature values; 25 byte-duplicate files found by md5 and removed before the split.
+
+## 9. Final prediction demo
+
+The last notebook cell runs the best model (SVM, RBF) live on the first 3 held-out test images:
+
+| Test image | File | True | Predicted | Verdict |
 |---|---|---|---|---|
-| no | 0.6667 | 0.7586 | 0.7097 | 29 |
-| yes | 0.8372 | 0.7660 | 0.8000 | 47 |
-Full tables: `outputs/tables/classification_report_hog_rbf.csv`,
-`outputs/tables/classification_report_hog_linear.csv`.
----
-## 6. Model validation
-### 6.1 5-fold cross-validation (full data, n = 253)
-StratifiedKFold, 5 splits, shuffle, seed 42, HOG + RBF SVM pipeline.
-Full table: `outputs/tables/cv_table.csv`.
-| Model | CV accuracy mean ± std | CV accuracy scores | CV F1 mean ± std |
-|---|---|---|---|
-| HOG + RBF SVM | **0.8536 ± 0.0273** | 0.8431, 0.8431, 0.9020, 0.8600, 0.8200 | 0.8843 ± 0.0229 |
-**Reading:** CV accuracy (0.8536) is close to the hold-out test accuracy
-(0.8289) and the fold spread is small (±0.0273), so the RBF result is
-stable, not a lucky split. No CV was run for the linear SVM (it already
-shows train 1.0000 — its problem is overfitting, not split luck).
-### 6.2 Confusion matrices (test set, n = 76; rows = true, columns = predicted)
-| Model | [[TN, FP], [FN, TP]] |
-|---|---|
-| HOG + RBF SVM | [[20, 9], [4, 43]] |
-| HOG + linear SVM | [[22, 7], [11, 36]] |
-Chart: `outputs/figures/confusion_matrices.png`.
-**Error pattern:** the RBF model misses only 4 of 47 tumor cases (recall
-0.9149) but calls 9 of 29 healthy scans tumors — it errs toward
-over-diagnosis. The linear model is more balanced in its errors (7 false
-positives, 11 false negatives) but worse overall. For a screening tool the
-RBF model's high tumor recall is the better failure mode, though 9 false
-positives out of 29 healthy scans is still far from clinical use.
-### 6.3 ROC-AUC (test set, n = 76)
-| Model | ROC-AUC |
-|---|---|
-| HOG + RBF SVM | **0.8944** |
-| HOG + linear SVM | 0.8070 |
-Chart: `outputs/figures/roc_curves.png`. Both models are clearly better
-than chance (0.5); the RBF kernel dominates the ROC curve.
----
-## 7. Graphs and tables
-All files are generated by running the notebook. Figures are PNG (150 dpi);
-tables are CSV.
-### Figures — `outputs/figures/` (17 files)
-| File | Content |
-|---|---|
-| `eda05_class_balance.png` | Class counts bar chart (155 vs 98) |
-| `eda07_sample_grid.png` | 4×4 sample images (8 yes, 8 no) |
-| `eda10_filekb_boxplot.png` | File size (KB) boxplot per class |
-| `eda11_intensity_by_class.png` | Mean intensity bar chart per class |
-| `eda12_intensity_histograms.png` | Intensity histograms per class |
-| `eda13_crop_before_after.png` | Brain-crop before/after (4 examples) |
-| `eda15_mean_images.png` | Mean image per class |
-| `eda16_std_images.png` | Std image per class |
-| `eda18_rgb_channels.png` | RGB channel means per class |
-| `eda21_yes_grid.png` | 8 tumor sample images |
-| `eda22_no_grid.png` | 8 no-tumor sample images |
-| `eda23_aspect_ratio.png` | Aspect-ratio distribution per class |
-| `eda26_pixel_hist.png` | Cropped pixel-value histograms per class |
-| `eda27_brightness_boxplot.png` | Brightness (mean intensity) boxplot per class |
-| `eda28_contrast_boxplot.png` | Contrast (std intensity) boxplot per class |
-| `confusion_matrices.png` | Confusion matrices, both HOG models |
-| `roc_curves.png` | ROC curves, both HOG models |
-### Tables — `outputs/tables/` (21 files)
-| File | Content |
-|---|---|
-| `eda01_inventory.csv` | Inventory of all 253 files (label, ext, KB, md5) |
-| `eda05_class_counts.csv` | Class counts and percentages |
-| `eda08_image_dimensions.csv` | Original height × width counts (184 distinct sizes) |
-| `eda09_size_by_class.csv` | Height/width/file-size describe() per class |
-| `eda10_filekb_by_class.csv` | File-size (KB) descriptive statistics per class |
-| `eda11_intensity_by_class.csv` | Mean/std intensity per class (128×128) |
-| `eda14_crop_coverage.csv` | Brain-crop kept-fraction statistics per class |
-| `eda17_intensity_stats.csv` | Intensity mean/std/max/min per class |
-| `eda18_rgb_channel_means.csv` | R/G/B channel means per class |
-| `eda19_intensity_percentiles.csv` | Intensity p5/p25/p50/p75/p95 per class |
-| `eda20_duplicates.csv` | The 22 md5 duplicate groups (25 extra files) |
-| `eda23_aspect_ratio.csv` | Aspect-ratio statistics per class |
-| `eda24_channel_diffs.csv` | Mean abs RGB channel differences per class |
-| `eda25_filename_prefixes.csv` | Filename prefix counts by class |
-| `eda29_class_signal_summary.csv` | Mean intensity/contrast per class |
-| `eda30_summary.csv` | EDA summary (totals, classes, duplicates, splits) |
-| `hog_feature_summary.csv` | HOG dimensions and split sizes |
-| `model_comparison.csv` | Train/test accuracy, precision, recall, F1, ROC-AUC — both models |
-| `cv_table.csv` | 5-fold CV accuracy and F1 (HOG + RBF SVM) |
-| `classification_report_hog_rbf.csv` | Per-class precision/recall/F1, HOG + RBF SVM (test n=76) |
-| `classification_report_hog_linear.csv` | Per-class precision/recall/F1, HOG + linear SVM (test n=76) |
-### Models — `outputs/models/` (4 files)
-| File | Content |
-|---|---|
-| `hog_features.npz` | HOG features (train 177×1,764, test 76×1,764) |
-| `scaler_hog.joblib` | StandardScaler fit on the HOG training set |
-| `svm_hog_rbf.joblib` | HOG + RBF SVM (C=1.0) — the best verified model |
-| `svm_hog_linear.joblib` | HOG + linear SVM (C=1.0) |
-### Other files in this folder
-| File | Content |
-|---|---|
-| `brain-tumor-vgg16-svm-98-7.ipynb` | **The new notebook** — 43 code cells, 0 markdown cells, executed, no errors |
-| `data/brain_tumor_dataset/` | The dataset (253 JPG/JPEG/PNG images, 8.8 MB, yes/no folders) |
-| `REPORT.md` | This report |
-| `README.md` | Short README with how to run and the results table |
----
-## 8. Limitations
-environment, and the `tensorflow-cpu` install failed on disk quota, so
-The
-98.7% figure is neither confirmed nor refuted by this repo.
-2,065 augmented images on Google Drive (unavailable); this run uses
-the 253 originals (test n = 76 vs ~620). A single test image is worth
-1.3 percentage points at n = 76, so small-n noise alone is large.
-3. **Different features.** HOG is a handcrafted gradient histogram, not
-learned VGG16 features. The HOG numbers (82.9% RBF) say nothing about
-what VGG16 features would score on the same 253 images.
-4. **Small dataset.** 253 images (177 train) with 1,764 HOG features:
-the linear SVM memorises the training set (train 1.0000). Results
-would move with a different split — see the CV in §6.1.
-5. **Duplicate images.** 25 files are byte-identical duplicates of
-another file. They were kept (the keeps them), but a duplicated
-pair can land on opposite sides of the split and inflate the score.
-Deduplication to 228 unique images would be the stricter rerun.
-6. **No patient IDs.** The dataset carries no patient or scan-session
-information, so the split is by image, not by patient — near-identical
-slices from one patient can sit on both sides of the split.
-7. **Source split is not reproducible.** The notebook sets no
-`random_state`, so even the 98.7% cannot be run exactly
-from its code; this repo uses a seeded stratified 70/30 split instead.
-8. **Single centre, no external test set.** All results are hold-outs
-from the same small collection; no separate hospital or population was
-used to check the model.
-9. **Disk-quota environment.** Two notebook executions failed mid-run
-with "Disk quota exceeded" before the successful run; the TensorFlow
-install failed the same way. The home directory was at ~123 GB used
-at the time — freeing ~157 MB of download caches (`~/.cache/torch`,
-`~/.cache/huggingface`) let the final run complete. Anyone running
-this should check free quota first.
-10. **Not a medical device.** This is a learning / portfolio notebook. It
-must not be used to diagnose brain tumors or to make treatment
-decisions.
----
-## 9. How to run
-```bash
-# 1. Go to this folder
-cd 14-brain-tumor-vgg16-svm-98-7
-# 2. Download the dataset (about 15 MB) if data/ is empty
--d navoneel/brain-mri-images-for-brain-tumor-detection -p data --unzip
-# NOTE: the zip contains the images twice (top-level yes/no AND
-# brain_tumor_dataset/yes/no). Keep only data/brain_tumor_dataset/.
-# 3. Use the project Python environment
-# (scikit-learn, pandas, scipy, scikit-image, opencv, matplotlib, nbconvert)
-~/workspace/venv_nb/bin/python -m nbconvert --to notebook --execute \
-brain-tumor-vgg16-svm-98-7.ipynb \
---output brain-tumor-vgg16-svm-98-7.ipynb \
---ExecutePreprocessor.timeout=1800
-```
-The notebook expects `data/brain_tumor_dataset/` with the two class
-folders (`yes`, `no`). If TensorFlow is installed in the environment, the
-VGG16 cells run the pipeline (frozen ImageNet VGG16, 224×224,
-linear SVM) in addition to HOG+SVM; without it, they print the skip
-message and the HOG+SVM run is the verified result. Running it regenerates
-all files under `outputs/figures/`, `outputs/tables/` and
-`outputs/models/`. Runtime for the verified run was **11 minutes 21
-seconds** (29 Nov 2026) — most of it is re-reading the 253 images across
-the 30 EDA cells; the HOG extraction and both SVM fits take under a
-minute combined.
-Environment used for the verified run: Python 3.12.3; numpy 2.5.5;
-scikit-learn 1.9.1; pandas 3.1.1; scipy 1.18.1; scikit-image 0.26.0;
-opencv-python-headless 5.1.0; Pillow 13.0.0; matplotlib 3.11.2;
-seaborn 0.13.2. **TensorFlow: not installed** (install failed on disk
-quota — see §4.1).
-**Run history (for reproducibility):** the first execution attempt failed
-at EDA 14 and the second at EDA 17, both with `OSError: [Errno 122] Disk
-quota exceeded` while writing small CSVs; ~157 MB of download caches were
-then cleared and the third run completed cleanly (exit code 0, 43 cells,
-0 errors, 0 cells without output).
----
+| 1 | 23 no.jpg | no tumour | no tumour | CORRECT |
+| 2 | no 3.jpg | no tumour | no tumour | CORRECT |
+| 3 | No18.jpg | no tumour | no tumour | CORRECT |
+
+**Correct: 3 / 3.** (All three of the first test images in split order are no-tumour cases, so this demo checks the model on three consecutive no-tumour images — it does not test a tumour case.)
+
+## 10. Future plan
+
+1. **More images:** 228 unique images is the binding limit — a larger set would shrink the train–test gap and tighten every metric.
+2. **VGG16 comparison, actually run:** extract VGG16 embeddings for the same 228 images and compare against the hand-crafted features on the same split, so the folder's label becomes a result instead of a mismatch.
+3. **Probability estimates:** use a calibrated SVM or Platt scaling so ROC-AUC can be reported for the best model, not only for the trees.
+4. **Cross-validation on the deduped set:** the CV folds already use deduped training images; repeat the leak check under CV to confirm the finding.
+5. **Feature pruning:** drop the low-importance HOG components (HOG carries 96.32% of importance, spread over 1,764 features) and re-check CV and test accuracy.
+6. **External check:** validate the same pipeline on a second brain-MRI set before any screening claim.
+
+## 11. References
+
+- Brain MRI tumour-detection image set (`brain_tumor_dataset`, `yes/` and `no/` folders, 253 files, 228 unique images). (Data provenance; the image files are not shipped in this repository.)
+- Scikit-learn — SVC with grid search, StandardScaler, PCA, StratifiedKFold cross-validation, classification metrics.
+- XGBoost — gradient-boosted trees (XGBClassifier).
+- OpenCV, scikit-image, SciPy — brain-crop, HOG, LBP, DCT and adaptive histogram equalisation.
+- NumPy / pandas / Matplotlib / Seaborn — numerical work, data handling and figures.
+
+## 12. Reproducibility
+
+- **Notebook:** `14-brain-tumor-vgg16-svm-github.ipynb` — 31 code cells, all executed with stored outputs (execution counts 1–31, 0 errors). Run top to bottom; it regenerates `results_summary.csv`.
+- **Files needed:** the image folder `data/brain_tumor_dataset` (yes/ + no/) — **not shipped in the repository**; place it under `data/` next to the notebook to rerun the image-loading cells. The cached feature table `features.csv` (253 rows × 1,807 columns) is in the working folder and is loaded directly when present.
+- **Environment:** Python 3.12.3; NumPy, pandas, Matplotlib, Seaborn, Pillow, OpenCV, scikit-image, SciPy, scikit-learn, XGBoost. Random seeds are fixed (`random_state=42`) for the split, PCA, the models and the CV folds, so a rerun gives the same numbers.
+- **Split rule (exact):** md5 dedupe first (253 → 228 unique images), then a stratified 70/30 split, `random_state=42`. Train 159 images (98 tumour), test 69 images (43 tumour).
+- **Expected outputs:** SVM (RBF) test accuracy 0.8406, macro-F1 0.8289, CV accuracy 0.8492; leak check 0.8158 with duplicates vs 0.8261 deduped; quality-gate verdict `ceiling-limited`; final demo 3/3 CORRECT (all three no-tumour).
+- **Naming note:** the notebook file keeps the working folder's name (`14-brain-tumor-vgg16-svm`), but the executed pipeline uses hand-crafted features only — no pretrained network is loaded anywhere in the notebook.
+- **Figures:** all figures in `figures/` are the notebook's own stored plot outputs, extracted unchanged.
