@@ -1,61 +1,40 @@
-# Brain Tumor Detection — VGG16+SVM / HOG+SVM
-A notebook claiming 98.7% test accuracy with
-frozen-VGG16 features + a linear SVM, with a full 30-cell EDA and a
-verified HOG+SVM run on the same split. Full detail: [`REPORT.md`](REPORT.md).
-- **Dataset:** Brain MRI Images for Brain Tumor Detection (`navoneel/brain-mri-images-for-brain-tumor-detection`) — 253 images, yes (tumor) 155, no 98; 228 unique md5 (25 duplicate files)
-- **Notebook:** `brain-tumor-vgg16-svm-98-7.ipynb` (43 code cells, 0 markdown cells, executed, no errors)
-- **Full report:** `REPORT.md`
+# Brain Tumour Detection from MRI: Hand-Crafted HOG, DCT and LBP Features with SVM
+
+Detect brain tumours from MRI slices (228 unique images after md5 dedupe) with brain-crop preprocessing, 1,804 hand-crafted features per image and an RBF-SVM — reported as it actually ran: no pretrained network is used, despite the folder name.
+
 ## Results
-| Model | Verified test accuracy | Train accuracy | Precision | Recall | F1 | ROC-AUC |
-|---|---|---|---|---|---|---|
-| VGG16 frozen + linear SVM | **not run locally** (no TensorFlow) | — | — | — | — | — |
-| HOG + RBF SVM | **0.8289** (test, n = 76) | 0.9774 | 0.8269 | 0.9149 | 0.8687 | 0.8944 |
-| HOG + linear SVM | **0.7632** (test, n = 76) | 1.0000 | 0.8372 | 0.7660 | 0.8000 | 0.8070 |
-Split: 70/30 stratified, seed 42 (train 177, test 76). Majority-class
-baseline: 0.6126. HOG features: 1,764 dims (128×128 gray, 9 orientations,
-16×16 cells). The linear SVM memorises the training set (train 1.0000);
-the RBF model is the better verified model.
-## Sample images
-![Sample grid](outputs/figures/eda07_sample_grid.png)
-## Class balance
-![Class balance](outputs/figures/eda05_class_balance.png)
-yes (tumor) 155 (61.26%), no 98 (38.74%). Tumor images are significantly
-brighter (mean intensity 70.46 vs 52.06, Welch t = 6.743, p < 0.0001), but
-the distributions overlap heavily — no brightness threshold separates them.
-## Confusion matrices (test n = 76)
-![Confusion matrices](outputs/figures/confusion_matrices.png)
-HOG + RBF SVM: [[20, 9], [4, 43]] — misses only 4 of 47 tumor cases.
-HOG + linear SVM: [[22, 7], [11, 36]].
-## ROC curves
-![ROC curves](outputs/figures/roc_curves.png)
-## Dataset
-Brain MRI Images for Brain Tumor Detection — 253 original MRI slices in
-`yes` / `no` folders. 245 JPG, 6 JPEG, 2 PNG; 184 distinct image sizes
-(most common 225×225); 235 of 253 images are effectively grayscale. The
-downloaded zip contains the images twice (top-level `yes/no` and
-`brain_tumor_dataset/yes/no`, byte-identical); only
-`data/brain_tumor_dataset/` is kept. Local copy: `data/brain_tumor_dataset/`
-(8.8 MB).
-## What's inside
-- `brain-tumor-vgg16-svm-98-7.ipynb` — clean notebook: 43 code cells only (0 markdown cells), 30 EDA code cells (EDA 1–EDA 30),
-source brain-crop preprocessing, conditional VGG16 path + verified HOG+SVM run, validation (CV, confusion matrices, ROC, classification reports)
-- `data/brain_tumor_dataset/` — dataset (253 images)
-- `outputs/figures/` — 17 PNG charts
-- `outputs/tables/` — 21 CSV tables (model comparison, CV, classification reports, EDA summaries, …)
-- `outputs/models/` — HOG features + scaler + both SVMs (joblib)
-## How to run
-```bash
-cd 14-brain-tumor-vgg16-svm-98-7
-# download the dataset first if data/ is empty (~15 MB):
--d navoneel/brain-mri-images-for-brain-tumor-detection -p data --unzip
-# keep only data/brain_tumor_dataset/ (the zip duplicates the images)
-# execute (about 11 minutes):
-~/workspace/venv_nb/bin/python -m nbconvert --to notebook --execute \
-brain-tumor-vgg16-svm-98-7.ipynb \
---output brain-tumor-vgg16-svm-98-7.ipynb \
---ExecutePreprocessor.timeout=1800
-```
-With TensorFlow installed, the notebook also runs the VGG16
-pipeline; without it, the VGG16 cells print a skip message and HOG+SVM is
-the verified result. Check free disk quota before running — two executions
-in this build failed on "Disk quota exceeded" before caches were cleared.
+
+| Model | Train accuracy | CV accuracy | Test accuracy | Precision | Recall (tumour) | Recall (no tumour) | F1 (macro) | ROC-AUC |
+|---|---|---|---|---|---|---|---|---|
+| SVM (RBF) | 0.9748 | 0.8492 | 0.8406 | 0.8636 | 0.8837 | 0.7692 | 0.8289 | — |
+| SVM (RBF) + PCA50 | 0.9434 | 0.8367 | 0.8261 | 0.8780 | 0.8372 | 0.8077 | 0.8175 | — |
+| Random Forest | 1.0000 | 0.8046 | 0.8116 | 0.8125 | 0.9070 | 0.6538 | 0.7903 | 0.8877 |
+| XGBoost | 1.0000 | 0.7734 | 0.7971 | 0.8222 | 0.8605 | 0.6923 | 0.7805 | 0.8998 |
+| SVM (linear) | 1.0000 | 0.8115 | 0.7391 | 0.8205 | 0.7442 | 0.7308 | 0.7295 | — |
+| Logistic Regression + PCA50 | 0.9748 | 0.7988 | 0.7101 | 0.7674 | 0.7674 | 0.6154 | 0.6914 | 0.8095 |
+
+- Test set: **69 held-out images** (43 tumour, 26 no tumour).
+- 25 of 253 files are byte-duplicates (22 groups, largest 4 copies) — removed by md5 before the split. Leak check, same model: **0.8158 with duplicates vs 0.8261 deduped** — the duplicates did not inflate the score here, and the check is reported either way.
+- Train–test gap for the best model: **0.1343**; quality-gate verdict **ceiling-limited**.
+- HOG carries **96.32%** of the Random Forest importance; crop coverage is the most label-correlated interpretable feature (r = 0.5322).
+- Final live demo in the notebook: **3/3 CORRECT** — all three demo images are no-tumour cases, stated plainly.
+
+## Data
+
+Brain MRI tumour-detection set: 253 files (yes 155, no 98), 228 unique images after md5 dedupe. 1,804 features per image: HOG 1,764, DCT 17, LBP 10, intensity 4, colour 7, mask + crop fraction 2. Mean intensity: no tumour 77.96, tumour 85.47. Brain-crop coverage: no tumour 0.590, tumour 0.785. The image files are **not** shipped in the repository; the figures below are the notebook's own plots.
+
+![Class counts, mean intensity and brain-crop coverage by class](figures/eda-panels.png)
+
+![Sample images, 4 tumour + 4 no tumour](figures/sample-images.png)
+
+![ROC curves and confusion matrix — SVM (RBF)](figures/roc-confusion.png)
+
+## Files
+
+- `14-brain-tumor-vgg16-svm-github.ipynb` — the full analysis, 31 code cells, executed with stored outputs (0 errors). Loads the cached feature table, deduplicates by md5, trains seven models, runs the leak check, and evaluates.
+- `REPORT.md` — the complete report: gap, innovation, methodology, dataset, results, validation, prediction demo, future plan, references, and rerun notes.
+- `figures/` — the notebook's own plot outputs: EDA panels, intensity histograms, sample images, ROC/confusion, and Random Forest feature importance.
+
+## Rerunning
+
+Python 3.12.3 with NumPy, pandas, Matplotlib, Seaborn, Pillow, OpenCV, scikit-image, SciPy, scikit-learn and XGBoost. Place the image folder under `data/brain_tumor_dataset` next to the notebook (not shipped in the repo); the cached `features.csv` (253 rows) in the working folder is loaded directly when present. Run top to bottom — it regenerates `results_summary.csv`. All random seeds are fixed (`random_state=42`), so a rerun gives the same numbers.
